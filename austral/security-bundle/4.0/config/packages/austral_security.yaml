@@ -9,9 +9,8 @@ austral_security:
         lifetime:           3600    # seconds a reset link is valid (60 minimum)
         request_interval:   60      # seconds before a new link can be requested for the same user
 
-    # Firewall of config/packages/security.yaml with "login_link"; no login link when not set
-    # login_link:
-    #     firewall: main
+    # The login link is enabled by "login_link" in the firewall of security.yaml (and, for the admin, by
+    # austral_admin.security.login_link)
 
 # Merged with config/packages/security.yaml. The firewall stays in security.yaml: Symfony accepts
 # the firewalls in one file only. Use there the provider "austral_security_user" and the user checker

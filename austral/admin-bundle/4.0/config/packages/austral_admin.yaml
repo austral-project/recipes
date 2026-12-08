@@ -17,14 +17,16 @@ austral_admin:
     #     from_name:        Austral
     # security:
     #     password_reset:   true             # pages "password forgotten" and "reset", need mail.from
+    #     login_link:       true             # page "login link", needs login_link in the firewall and mail.from
     #     # Login pages: image of the right column (path or URL), null for no image
     #     background:       /bundles/australdesign/images/austral.jpg
     #     # Link "Back to the website" at the bottom of the login pages, null to hide it
     #     website_url:      /
     #     # Credits line at the bottom of the login pages, hidden when the label is null
     #     credits:
-    #         label:        ~
-    #         url:          ~
+    #         label:          Powered by
+    #         link_entitled:  Austral
+    #         link_url:       https://austral.dev
 
     # Modules of the application (or the attribute #[AsAdminModule] on the Admin class)
     modules: { }
