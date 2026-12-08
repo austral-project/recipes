@@ -1,0 +1,4 @@
+# A picto (austral_graphic_items_icon, /graphic-items/icons/<library>/<name>.svg) and the sprite of the pictos
+# (austral_graphic_items_icons, /graphic-items/icons.svg)
+austral_graphic_items:
+    resource: '@AustralGraphicItemsBundle/config/routes.yaml'

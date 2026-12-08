@@ -1,0 +1,12 @@
+austral_graphic_items:
+    # Libraries of SVG files of the project, by name: the pictos are named <name>/<file without .svg>
+    # (my-icons/arrow for assets/my-icons/arrow.svg). The names contain only letters, digits, "_" and "-", and are not
+    # austral-picto, simple-icons or custom. The pictos austral-picto/* are read in the folders of austral_design.picto.
+    # extend_libraries_picto:
+    #     my-icons:
+    #         path: assets/my-icons     # relative to the folder of the project
+
+    # Classes of the application (src/Entity/Austral/GraphicItemsBundle): these are the defaults
+    # entities:
+    #     item:           App\Entity\Austral\GraphicItemsBundle\Item
+    #     item_category:  App\Entity\Austral\GraphicItemsBundle\ItemCategory
