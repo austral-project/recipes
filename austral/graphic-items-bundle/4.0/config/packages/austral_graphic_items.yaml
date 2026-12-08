@@ -6,7 +6,7 @@ austral_graphic_items:
     #     my-icons:
     #         path: assets/my-icons     # relative to the folder of the project
 
-    # Classes of the application (src/Entity/Austral/GraphicItemsBundle): these are the defaults
-    # entities:
-    #     item:           App\Entity\Austral\GraphicItemsBundle\Item
-    #     item_category:  App\Entity\Austral\GraphicItemsBundle\ItemCategory
+    # Classes of the application (src/Entity/Austral/GraphicItemsBundle)
+    entities:
+        item:           App\Entity\Austral\GraphicItemsBundle\Item
+        item_category:  App\Entity\Austral\GraphicItemsBundle\ItemCategory
