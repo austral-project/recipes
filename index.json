@@ -19,6 +19,9 @@
         "austral/entity-file-bundle": [
             "4.0"
         ],
+        "austral/graphic-items-bundle": [
+            "4.0"
+        ],
         "austral/http-bundle": [
             "4.0"
         ],
