@@ -83,6 +83,14 @@
                         "    #     from_name:        Austral",
                         "    # security:",
                         "    #     password_reset:   true             # pages \"password forgotten\" and \"reset\", need mail.from",
+                        "    #     # Login pages: image of the right column (path or URL), null for no image",
+                        "    #     background:       /bundles/australdesign/images/austral.jpg",
+                        "    #     # Link \"Back to the website\" at the bottom of the login pages, null to hide it",
+                        "    #     website_url:      /",
+                        "    #     # Credits line at the bottom of the login pages, hidden when the label is null",
+                        "    #     credits:",
+                        "    #         label:        ~",
+                        "    #         url:          ~",
                         "",
                         "    # Modules of the application (or the attribute #[AsAdminModule] on the Admin class)",
                         "    modules: { }",
@@ -162,7 +170,7 @@
                     "executable": false
                 }
             },
-            "ref": "6c30eef3b67375319d1b9e0606f1dea1ee2f05b8"
+            "ref": "288cc11836724f0c2dcb81d4b8c984828213a361"
         }
     }
 }
