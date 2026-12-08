@@ -41,8 +41,9 @@
                     "        - { path: '^%austral_admin.path%/(login|logout|password)', roles: PUBLIC_ACCESS }",
                     "        - { path: '^%austral_admin.path%', roles: ROLE_ADMIN_ACCESS }</>",
                     "",
-                    "  * Optional, in the same firewall: <comment>login_link</>, <comment>login_throttling</> (symfony/rate-limiter)",
-                    "    and <comment>remember_me</>; the mails need symfony/mailer and <comment>austral_admin.mail.from</>.",
+                    "  * Optional, in the same firewall: <comment>login_link</> (with <comment>austral_admin.security.login_link: true</>),",
+                    "    <comment>login_throttling</> (symfony/rate-limiter) and <comment>remember_me</>; the mails need symfony/mailer",
+                    "    and <comment>austral_admin.mail.from</>.",
                     "",
                     "  * Build the styles and the scripts of the admin (Node.js 22.18 or 24.11 and higher):",
                     "",
@@ -83,14 +84,16 @@
                         "    #     from_name:        Austral",
                         "    # security:",
                         "    #     password_reset:   true             # pages \"password forgotten\" and \"reset\", need mail.from",
+                        "    #     login_link:       true             # page \"login link\", needs login_link in the firewall and mail.from",
                         "    #     # Login pages: image of the right column (path or URL), null for no image",
                         "    #     background:       /bundles/australdesign/images/austral.jpg",
                         "    #     # Link \"Back to the website\" at the bottom of the login pages, null to hide it",
                         "    #     website_url:      /",
                         "    #     # Credits line at the bottom of the login pages, hidden when the label is null",
                         "    #     credits:",
-                        "    #         label:        ~",
-                        "    #         url:          ~",
+                        "    #         label:          Powered by",
+                        "    #         link_entitled:  Austral",
+                        "    #         link_url:       https://austral.dev",
                         "",
                         "    # Modules of the application (or the attribute #[AsAdminModule] on the Admin class)",
                         "    modules: { }",
@@ -170,7 +173,7 @@
                     "executable": false
                 }
             },
-            "ref": "288cc11836724f0c2dcb81d4b8c984828213a361"
+            "ref": "ca18c5d17051e13ba5214a4f3e9544c13d5f05fa"
         }
     }
 }
