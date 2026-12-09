@@ -1,0 +1,19 @@
+austral_notify:
+    # Push sends with Messenger when a worker "messenger:consume" runs (seen by austral:tools:status-checker), at once otherwise
+    async:              true
+    mercure:
+        # Cookie of the subscriber, template parameter "mercure" and updates of the pages
+        enabled:        true
+        # Domain of the topics (https://<domain>/<topic>), null: the host of the request (then set framework.trusted_hosts)
+        domain:         ~
+        # HTTP contexts with Mercure: admin, website
+        contexts:       [ admin ]
+        # true when the hub has the "subscriptions" directive: the users on the same form are shown in the admin
+        subscriptions:  false
+    deployment:
+        # Cache pool (PSR-6) of the state of a deployment: preferably a pool kept by cache:clear and shared by the servers
+        cache_pool:     cache.app
+        # Seconds after which a deployment never stopped is forgotten
+        # max_duration: 3600
+        # Contexts whose topic receives the deployment (banner), each one also in mercure.contexts
+        # contexts:     [ admin ]

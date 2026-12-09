@@ -1,0 +1,4 @@
+# Routes of the deployment script (POST /_austral/notify/deployment/start and /stop, header X-Austral-Deployment-Key),
+# answering 404 while AUSTRAL_NOTIFY_DEPLOYMENT_KEY is empty
+austral_notify:
+    resource: '@AustralNotifyBundle/config/routes.yaml'

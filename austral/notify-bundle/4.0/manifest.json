@@ -1,0 +1,12 @@
+{
+    "bundles": {
+        "Austral\\NotifyBundle\\AustralNotifyBundle": ["all"]
+    },
+    "copy-from-recipe": {
+        "config/": "%CONFIG_DIR%/"
+    },
+    "env": {
+        "#1": "Key of the deployment routes (header X-Austral-Deployment-Key), 32 characters at least (openssl rand -hex 32), empty: no deployment route",
+        "AUSTRAL_NOTIFY_DEPLOYMENT_KEY": ""
+    }
+}
