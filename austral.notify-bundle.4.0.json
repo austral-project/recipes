@@ -1,0 +1,104 @@
+{
+    "manifests": {
+        "austral/notify-bundle": {
+            "manifest": {
+                "bundles": {
+                    "Austral\\NotifyBundle\\AustralNotifyBundle": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/"
+                },
+                "env": {
+                    "#1": "Key of the deployment routes (header X-Austral-Deployment-Key), 32 characters at least (openssl rand -hex 32), empty: no deployment route",
+                    "AUSTRAL_NOTIFY_DEPLOYMENT_KEY": ""
+                },
+                "post-install-output": [
+                    "  * Configure the Mercure hub (recipe of symfony/mercure-bundle: <comment>MERCURE_URL</>, <comment>MERCURE_PUBLIC_URL</>,",
+                    "    <comment>MERCURE_JWT_SECRET</> in <comment>.env.local</>); the public URL of the hub must be on the domain of the admin",
+                    "    (or a sub-domain of it) for the cookie of the subscriber. Keep <comment>mercure.clear_cookie_on_logout</> enabled",
+                    "    (default, with symfony/security-http): the cookie is cleared on logout.",
+                    "",
+                    "  * Domain of the Mercure topics: set <comment>austral_notify.mercure.domain</> (e.g. <comment>admin.example.com</>), or else",
+                    "    restrict the hosts of the requests with <comment>framework.trusted_hosts</>: without a domain, the topics are built on",
+                    "    the host of the request.",
+                    "",
+                    "  * To show the users editing the same entity in the admin, add the <comment>subscriptions</> directive to the",
+                    "    <comment>mercure</> block of the Caddyfile of the hub, then set <comment>austral_notify.mercure.subscriptions: true</>.",
+                    "",
+                    "  * To send the notifications with a worker (symfony/messenger), in <comment>config/packages/messenger.yaml</>",
+                    "    uncomment the transport <comment>async</> and add to <comment>routing</>:",
+                    "    <comment>'Austral\\NotifyBundle\\Message\\PushMessage': async</>",
+                    "    then keep running <comment>php bin/console messenger:consume async</> and",
+                    "    <comment>php bin/console austral:tools:status-checker</>.",
+                    "",
+                    "  * SMS, chat and notifications: configure the transports of symfony/notifier",
+                    "    (<comment>framework.notifier</>: texter_transports, chatter_transports, channel_policy).",
+                    "",
+                    "  * Deployments:",
+                    "    - write a random key of 32 characters at least in <comment>AUSTRAL_NOTIFY_DEPLOYMENT_KEY</> (<comment>.env.local</>",
+                    "      or a secret), e.g. <comment>openssl rand -hex 32</>; a shorter key is ignored (the routes answer 404);",
+                    "    - the routes <comment>POST /_austral/notify/deployment/start</> and <comment>/stop</> are called without a session:",
+                    "      make them reachable by the script in <comment>config/packages/security.yaml</>, either with",
+                    "      <comment>access_control: - { path: ^/_austral/notify/deployment/, roles: PUBLIC_ACCESS }</>",
+                    "      (before the rules of the admin), or with this firewall placed before the other firewalls:",
+                    "      <comment>firewalls: { austral_notify_deployment: { pattern: ^/_austral/notify/deployment/, security: false } }</>;",
+                    "    - call them over HTTPS only (the key is in a header), and add a rate limiter on them, e.g. with nginx:",
+                    "      <comment>limit_req_zone $binary_remote_addr zone=austral_notify_deployment:1m rate=6r/m;</> (http block)",
+                    "      <comment>location ^~ /_austral/notify/deployment/ { limit_req zone=austral_notify_deployment burst=2 nodelay;</>",
+                    "      <comment>    try_files $uri /index.php$is_args$args; }</> (server block);",
+                    "    - the deployment is shown in the contexts of <comment>austral_notify.deployment.contexts</> (<comment>[admin]</> by",
+                    "      default, each one also in <comment>austral_notify.mercure.contexts</>);",
+                    "    - keep the state in a cache pool that <comment>cache:clear</> does not empty and that all the servers share",
+                    "      (e.g. a Redis pool), set in <comment>austral_notify.deployment.cache_pool</>;",
+                    "    - from the deployment script, before and after it:",
+                    "    <comment>curl -X POST -H \"X-Austral-Deployment-Key: $KEY\" https://<host>/_austral/notify/deployment/start</>",
+                    "    <comment>curl -X POST -H \"X-Austral-Deployment-Key: $KEY\" https://<host>/_austral/notify/deployment/stop</>",
+                    "",
+                    "  * Build the admin again (the scripts of the bundle are added by admin-bundle): <comment>npm run build</>",
+                    "",
+                    "  * Read the documentation at <comment>https://github.com/austral-project/notify-bundle</>"
+                ]
+            },
+            "files": {
+                "config/packages/austral_notify.yaml": {
+                    "contents": [
+                        "austral_notify:",
+                        "    # Push sends with Messenger when a worker \"messenger:consume\" runs (seen by austral:tools:status-checker), at once otherwise",
+                        "    async:              true",
+                        "    mercure:",
+                        "        # Cookie of the subscriber, template parameter \"mercure\" and updates of the pages",
+                        "        enabled:        true",
+                        "        # Domain of the topics (https://<domain>/<topic>), null: the host of the request (then set framework.trusted_hosts)",
+                        "        domain:         ~",
+                        "        # HTTP contexts with Mercure: admin, website",
+                        "        contexts:       [ admin ]",
+                        "        # true when the hub has the \"subscriptions\" directive: the users on the same form are shown in the admin",
+                        "        subscriptions:  false",
+                        "    deployment:",
+                        "        # Cache pool (PSR-6) of the state of a deployment: preferably a pool kept by cache:clear and shared by the servers",
+                        "        cache_pool:     cache.app",
+                        "        # Seconds after which a deployment never stopped is forgotten",
+                        "        # max_duration: 3600",
+                        "        # Contexts whose topic receives the deployment (banner), each one also in mercure.contexts",
+                        "        # contexts:     [ admin ]",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "config/routes/austral_notify.yaml": {
+                    "contents": [
+                        "# Routes of the deployment script (POST /_austral/notify/deployment/start and /stop, header X-Austral-Deployment-Key),",
+                        "# answering 404 while AUSTRAL_NOTIFY_DEPLOYMENT_KEY is empty",
+                        "austral_notify:",
+                        "    resource: '@AustralNotifyBundle/config/routes.yaml'",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "f8d7b8316fc9750f722e512391c6296f5b650b9a"
+        }
+    }
+}
