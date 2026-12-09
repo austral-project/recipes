@@ -1,0 +1,3 @@
+# Endpoint of the MCP server: /mcp, protected by the firewall "austral_mcp" of config/packages/security.yaml
+austral_mcp:
+    resource: '@AustralMcpBundle/config/routes.yaml'

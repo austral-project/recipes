@@ -1,0 +1,36 @@
+  * Protect the MCP server with the personal access tokens: add this firewall to
+    <comment>config/packages/security.yaml</>, before the other firewalls, and this rule at the top of access_control
+    (the first rule that matches wins):
+
+    <fg=green>firewalls:
+        austral_mcp:
+            pattern:        ^/mcp$
+            stateless:      true
+            provider:       austral_security_user
+            user_checker:   austral.security.user_checker
+            access_token:
+                token_handler: austral.mcp.access_token_handler
+
+    access_control:
+        - { path: ^/mcp$, roles: IS_AUTHENTICATED_FULLY }</>
+
+  * Restrict the hosts of the site in <comment>config/packages/framework.yaml</> (the MCP server does not check the
+    host, Symfony accepts any host without this option):
+
+    <fg=green>framework:
+        trusted_hosts: ['^www\.example\.com$', '^example\.com$']</>
+
+  * If Composer asks whether to trust the plugin php-http/discovery (dependency of mcp/sdk), it is not needed:
+    <comment>composer config allow-plugins.php-http/discovery false</>
+
+  * Create the table of the access tokens:
+    1. <comment>php bin/console doctrine:migrations:diff</>
+    2. <comment>php bin/console doctrine:migrations:migrate</>
+
+  * Expose the modules of the admin to the AI in <comment>config/packages/austral_mcp.yaml</> (none by default).
+
+  * Create a token for a user and give it to the AI (header "Authorization: Bearer <token>"), it is shown once:
+    <comment>php bin/console austral:mcp:token:create you@example.com --name="Claude"</>
+    The URL of the connector is <comment>https://your-site/mcp</>.
+
+  * Read the documentation at <comment>https://github.com/austral-project/mcp-bundle</>

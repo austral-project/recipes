@@ -1,0 +1,20 @@
+austral_mcp:
+    # Modules exposed to the AI, none by default. Each module is based on a module of the admin ("admin_module", its
+    # path): the AI reads and changes the fields of its form, with the rights of the user in the admin. The key is
+    # the prefix of the tools: news_list, news_get, news_update.
+    modules: {}
+    #   news:
+    #       admin_module:   news
+    #       description:    "News articles of the website"
+    #       actions:
+    #           update:     false       # list, get and update are enabled by default
+    #       fields:
+    #           exclude:    [ publishedAt ]
+    #           descriptions:
+    #               metaTitle: "SEO title, 60 characters max"
+    #       extra_actions:
+    #           publish:    App\Mcp\News\PublishAction     # implements McpModuleActionInterface
+
+    # Class of the application (src/Entity/Austral/McpBundle): this is the default
+    # entities:
+    #     access_token:   App\Entity\Austral\McpBundle\McpAccessToken
