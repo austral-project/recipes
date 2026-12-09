@@ -1,0 +1,23 @@
+austral_email:
+    # Sends with Messenger when a worker "messenger:consume" runs (seen by austral:tools:status-checker), at once otherwise
+    async:              true
+    # An unknown template is created disabled when an email is sent (needs defaults.from)
+    create_not_exist:   true
+    history:
+        enabled:        true
+        # No variables nor rendered content kept, addresses masked, no sending again
+        anonymize:      true
+    # Sender and recipients of a created template: an address or the name of a variable of "vars"
+    defaults:
+        from:           email_from
+        to:             email_to
+        vars:
+            email_from: no-reply@example.com
+            email_to:   contact@example.com
+    # Prefixes allowed for the Twig templates of the templates (".html.twig")
+    # template_paths: [ 'email/' ]
+    # Classes of the application (src/Entity/Austral/EmailBundle)
+    entities:
+        template:           App\Entity\Austral\EmailBundle\EmailTemplate
+        template_translate: App\Entity\Austral\EmailBundle\EmailTemplateTranslate
+        history:            App\Entity\Austral\EmailBundle\EmailHistory

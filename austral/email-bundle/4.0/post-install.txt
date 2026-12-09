@@ -1,0 +1,20 @@
+  * Create the tables of the emails (<comment>austral_email_template</>, <comment>austral_email_template_translate</>,
+    <comment>austral_email_history</>; the tables of the 3.1 are kept as they are):
+    1. <comment>php bin/console doctrine:migrations:diff</>
+    2. <comment>php bin/console doctrine:migrations:migrate</>
+
+  * Write your sender and recipient in <comment>config/packages/austral_email.yaml</> (defaults.vars).
+
+  * To send the emails with a worker (symfony/messenger), in <comment>config/packages/messenger.yaml</>
+    uncomment the transport <comment>async</> and add to <comment>routing</>:
+    <comment>'Austral\EmailBundle\Message\EmailSenderMessage': async</>
+    then keep running <comment>php bin/console messenger:consume async</> and
+    <comment>php bin/console austral:tools:status-checker</>.
+
+  * Coming from the 3.1: enable the templates (<comment>is_enabled</>) and convert the addresses stored in the
+    database with the SQL queries of <comment>vendor/austral/email-bundle/UPGRADE-4.0.md</>.
+
+  * With admin-bundle, create the roles of the new actions:
+    <comment>php bin/console austral:admin:roles</>
+
+  * Read the documentation at <comment>https://github.com/austral-project/email-bundle</>

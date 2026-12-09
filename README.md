@@ -34,6 +34,7 @@ recipe.
 | `austral/entity-file-bundle` | `config/packages/austral_entity_file.yaml`, `config/routes/austral_entity_file.yaml` |
 | `austral/http-bundle` | `config/packages/austral_http.yaml` |
 | `austral/cache-bundle` | `config/packages/austral_cache.yaml` |
+| `austral/email-bundle` | `config/packages/austral_email.yaml`, the entities `EmailTemplate`, `EmailTemplateTranslate`, `EmailHistory` |
 | `austral/log-bundle` | `config/packages/austral_log.yaml`, the entities `ErrorLog`, `ErrorOccurrence` |
 | `austral/domain-bundle` | `config/packages/austral_domain.yaml`, the entity `Domain` |
 | `austral/graphic-items-bundle` | `config/packages/austral_graphic_items.yaml` (libraries of pictos of the project), `config/routes/austral_graphic_items.yaml`, the entities `Item`, `ItemCategory` |
