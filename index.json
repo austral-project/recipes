@@ -31,6 +31,9 @@
         "austral/log-bundle": [
             "4.0"
         ],
+        "austral/mcp-bundle": [
+            "4.0"
+        ],
         "austral/notify-bundle": [
             "4.0"
         ],
