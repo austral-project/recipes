@@ -9,7 +9,38 @@
                 },
                 "copy-from-recipe": {
                     "config/": "%CONFIG_DIR%/"
-                }
+                },
+                "gitignore": [
+                    "/storage/"
+                ],
+                "post-install-output": [
+                    "  * The files of the fields with the <comment>private</> visibility are stored in <comment>storage/</> (outside of",
+                    "    <comment>public/</>) and served only to the users granted by a voter on <comment>AUSTRAL_FILE_ACCESS</>",
+                    "    (default: <comment>ROLE_ADMIN_ACCESS</>). A firewall of <comment>config/packages/security.yaml</> must cover the",
+                    "    routes <comment>/thumbnail</> and <comment>/download</>: without it, a refused access is a 500 instead of the login",
+                    "    page or a 403.",
+                    "",
+                    "  * With Docker, keep <comment>storage/</> in a volume, like <comment>public/uploads/</>, so the private files survive",
+                    "    a new container.",
+                    "",
+                    "  * In production behind nginx, let nginx send the private files: add an internal location (headers to check on",
+                    "    your nginx), then enable <comment>austral_entity_file.private.x_accel_redirect</>, only once this location",
+                    "    exists:",
+                    "",
+                    "    <fg=green>location /protected-uploads/ {",
+                    "        internal;",
+                    "        alias /var/www/html/storage/;",
+                    "        add_header X-Content-Type-Options nosniff always;",
+                    "        add_header Cache-Control \"private, no-cache\" always;",
+                    "        add_header Content-Security-Policy \"default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox\" always;",
+                    "    }</>",
+                    "",
+                    "  * After changing the visibility of a field, move its files:",
+                    "    <comment>php bin/console austral:entity-file:visibility --dry-run</>",
+                    "    <comment>php bin/console austral:entity-file:visibility</>",
+                    "",
+                    "  * Read the documentation at <comment>https://github.com/austral-project/entity-file-bundle</>"
+                ]
             },
             "files": {
                 "config/packages/austral_entity_file.yaml": {
@@ -43,6 +74,21 @@
                         "    #         size:       { max: '5M' }",
                         "    #     default_file:",
                         "    #         mimeTypes:  [ application/pdf, application/zip, text/plain ]",
+                        "    #     # A rule can store its files in the private folder: they are then served only after a vote",
+                        "    #     # (AUSTRAL_FILE_ACCESS); #[UploadParameters(visibility: 'private')] on a field wins over the rule.",
+                        "    #     invoice:",
+                        "    #         size:       { max: '10M' }",
+                        "    #         mimeTypes:  [ application/pdf ]",
+                        "    #         visibility: private",
+                        "",
+                        "    # Private storage of the fields with the \"private\" visibility (outside of public/ and of var/). After changing",
+                        "    # the visibility of a field, move its files: php bin/console austral:entity-file:visibility --dry-run",
+                        "    # private:",
+                        "    #     path:           '%kernel.project_dir%/storage'",
+                        "    #     access_role:    ROLE_ADMIN_ACCESS     # role granted by the default voter, ~ to rely only on your voters",
+                        "    #     x_accel_redirect:",
+                        "    #         enabled:    false                 # true in production behind nginx",
+                        "    #         prefix:     /protected-uploads    # internal nginx location whose alias is the private folder",
                         ""
                     ],
                     "executable": false
@@ -57,7 +103,7 @@
                     "executable": false
                 }
             },
-            "ref": "f883b09688d03c8ccf85686eaf7bc2616f90941e"
+            "ref": "20b9068d1413422fab47cfa7533c8af5d2bf6823"
         }
     }
 }
