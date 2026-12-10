@@ -1,6 +1,7 @@
 <?php
+
 /*
- * This file is autogenerate and part of the Austral Log package.
+ * This file is part of the Austral Log Bundle package.
  *
  * (c) Austral <support@austral.dev>
  *
@@ -8,10 +9,12 @@
  * file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace App\Entity\Austral\LogBundle;
 
 use Austral\LogBundle\Entity\ErrorOccurrence as BaseErrorOccurrence;
-
+use Austral\LogBundle\Repository\ErrorOccurrenceRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -19,8 +22,8 @@ use Doctrine\ORM\Mapping as ORM;
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
  */
-#[ORM\Table(name: "austral_log_error_occurrence")]
-#[ORM\Entity(repositoryClass: \Austral\LogBundle\Repository\ErrorOccurrenceRepository::class)]
+#[ORM\Table(name: 'austral_log_error_occurrence')]
+#[ORM\Entity(repositoryClass: ErrorOccurrenceRepository::class)]
 class ErrorOccurrence extends BaseErrorOccurrence
 {
 }

@@ -1,6 +1,7 @@
 <?php
+
 /*
- * This file is autogenerate and part of the Austral GraphicItems package.
+ * This file is part of the Austral GraphicItems Bundle package.
  *
  * (c) Austral <support@austral.dev>
  *
@@ -8,10 +9,12 @@
  * file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace App\Entity\Austral\GraphicItemsBundle;
 
 use Austral\GraphicItemsBundle\Entity\ItemCategory as BaseItemCategory;
-
+use Austral\GraphicItemsBundle\Repository\ItemCategoryRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -19,8 +22,8 @@ use Doctrine\ORM\Mapping as ORM;
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
  */
-#[ORM\Table(name: "austral_graphic_items_item_category")]
-#[ORM\Entity(repositoryClass: \Austral\GraphicItemsBundle\Repository\ItemCategoryRepository::class)]
+#[ORM\Table(name: 'austral_graphic_items_item_category')]
+#[ORM\Entity(repositoryClass: ItemCategoryRepository::class)]
 #[ORM\HasLifecycleCallbacks]
 class ItemCategory extends BaseItemCategory
 {

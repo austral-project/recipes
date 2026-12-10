@@ -1,6 +1,7 @@
 <?php
+
 /*
- * This file is autogenerate and part of the Austral Domain Bundle package.
+ * This file is part of the Austral Domain Bundle package.
  *
  * (c) Austral <support@austral.dev>
  *
@@ -8,10 +9,12 @@
  * file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace App\Entity\Austral\DomainBundle;
 
 use Austral\DomainBundle\Entity\Domain as BaseDomain;
-
+use Austral\DomainBundle\Repository\DomainRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -19,17 +22,9 @@ use Doctrine\ORM\Mapping as ORM;
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
  */
-#[ORM\Table(name: "austral_http_domain")]
-#[ORM\Entity(repositoryClass: \Austral\DomainBundle\Repository\DomainRepository::class)]
+#[ORM\Table(name: 'austral_http_domain')]
+#[ORM\Entity(repositoryClass: DomainRepository::class)]
 #[ORM\HasLifecycleCallbacks]
 class Domain extends BaseDomain
 {
-  /**
-   * Domain constructor.
-   * @throws \Exception
-   */
-  public function __construct()
-  {
-    parent::__construct();
-  }
 }
