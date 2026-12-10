@@ -1,5 +1,5 @@
-# Endpoint of the MCP server: /mcp, protected by the firewall "austral_mcp" of config/packages/security.yaml; the
-# authorization server (OAuth): /.well-known/oauth-*, /mcp/oauth/* (firewall "austral_mcp_oauth", no security) and
-# the consent under the path of the admin
+# Endpoint of the MCP server: %austral_mcp.path% (/mcp by default), protected by the firewall "austral_mcp" of
+# config/packages/security.yaml; the authorization server (OAuth): /.well-known/oauth-*, %austral_mcp.path%/oauth/*
+# (firewall "austral_mcp_oauth", no security) and the consent under the path of the admin
 austral_mcp:
     resource: '@AustralMcpBundle/config/routes.yaml'

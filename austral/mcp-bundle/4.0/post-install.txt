@@ -15,10 +15,10 @@
 
     <fg=green>firewalls:
         austral_mcp_oauth:
-            pattern:        ^/(mcp/oauth/|\.well-known/oauth-)
+            pattern:        ^(%austral_mcp.path%/oauth/|/\.well-known/oauth-)
             security:       false
         austral_mcp:
-            pattern:        ^/mcp$
+            pattern:        ^%austral_mcp.path%$
             stateless:      true
             provider:       austral_security_user
             user_checker:   austral.security.user_checker
@@ -28,7 +28,30 @@
                 failure_handler:    austral.mcp.authentication_entry_point
 
     access_control:
-        - { path: ^/mcp$, roles: IS_AUTHENTICATED_FULLY }</>
+        - { path: '^%austral_mcp.path%$', roles: IS_AUTHENTICATED_FULLY }</>
+
+    <comment>%austral_mcp.path%</> is the path of the MCP server: <comment>/mcp</> by default, option
+    <comment>austral_mcp.path</> of <comment>config/packages/austral_mcp.yaml</>.
+
+  * MCP server on a subdomain (<comment>austral_mcp.host: mcp.example.com</>): add the host to the two firewalls and
+    to the access rule of the MCP server, the server, OAuth and the discovery then only answer on it (add the host
+    to <comment>framework.trusted_hosts</> too):
+
+    <fg=green>firewalls:
+        austral_mcp_oauth:
+            pattern:        ^(%austral_mcp.path%/oauth/|/\.well-known/oauth-)
+            host:           '%austral_mcp.host%'
+            # ...
+        austral_mcp:
+            pattern:        ^%austral_mcp.path%$
+            host:           '%austral_mcp.host%'
+            # ...
+    access_control:
+        - { path: '^%austral_mcp.path%$', host: '%austral_mcp.host%', roles: IS_AUTHENTICATED_FULLY }</>
+
+    <comment>%austral_mcp.host%</> is empty without host (every host). The pages of the bundle in the admin ("My
+    account", consent of OAuth) stay on the host of the admin. <comment>Required</> when the admin has its own host
+    (<comment>austral_admin.host</>) and OAuth is enabled. README, section "MCP on a subdomain".
 
     The token handler accepts the personal access tokens and, when <comment>austral_mcp.oauth.enabled</> is true, the
     OAuth access tokens. The consent of OAuth is a page of the admin (<comment>/austral-admin/mcp/authorize</>): it
@@ -44,9 +67,9 @@
   * Expose the modules of the admin to the AI in <comment>config/packages/austral_mcp.yaml</> (none by default).
 
   * Connect an AI:
-    - OAuth: add the connector <comment>https://your-site/mcp</> in Claude, ChatGPT…; the user logs in the admin and
-      allows the application. The hosts of the redirect URIs allowed are claude.ai, chatgpt.com and localhost: add
-      the others in <comment>austral_mcp.oauth.allowed_redirect_hosts</>.
+    - OAuth: add the connector <comment>https://your-site/mcp</> (the path of the MCP server) in Claude, ChatGPT…;
+      the user logs in the admin and allows the application. The hosts of the redirect URIs allowed are claude.ai,
+      chatgpt.com and localhost: add the others in <comment>austral_mcp.oauth.allowed_redirect_hosts</>.
     - Personal token: created in "My account" of the admin, or for a user with
       <comment>php bin/console austral:mcp:token:create you@example.com --name="Claude"</> (shown once, header
       "Authorization: Bearer <token>").

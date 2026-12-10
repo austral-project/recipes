@@ -1,4 +1,16 @@
 austral_mcp:
+    # Path of the MCP server (https://your-site/mcp), also the parameter %austral_mcp.path% of the firewalls of
+    # config/packages/security.yaml; OAuth uses <path>/oauth/* and /.well-known/oauth-protected-resource<path>.
+    # Starts with "/", no "/" at the end, letters, digits, "/", "_" and "-" only, outside of the path of the admin.
+    # path:                         /mcp
+
+    # Host of the MCP server (subdomain, e.g. https://mcp.example.com/mcp): the server, OAuth and the discovery only
+    # answer on it; also the parameter %austral_mcp.host% (empty without host) for "host" of the firewalls
+    # austral_mcp and austral_mcp_oauth and of the access rule of config/packages/security.yaml. None by default:
+    # every host of framework.trusted_hosts. Required when the admin has its own host (austral_admin.host) and OAuth
+    # is enabled.
+    # host:                         mcp.example.com
+
     # Modules exposed to the AI, none by default. Each module is based on a module of the admin ("admin_module", its
     # path): the AI reads and changes the fields of its form, with the rights of the user in the admin. The key is
     # the prefix of the tools: news_list, news_get, news_update.
