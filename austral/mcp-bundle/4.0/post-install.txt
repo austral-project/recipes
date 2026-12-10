@@ -1,36 +1,57 @@
-  * Protect the MCP server with the personal access tokens: add this firewall to
-    <comment>config/packages/security.yaml</>, before the other firewalls, and this rule at the top of access_control
-    (the first rule that matches wins):
+  * Restrict the hosts of the site in <comment>config/packages/framework.yaml</> (required: the MCP server and its
+    authorization server compute their URLs from the host of the request, Symfony accepts any host without it):
+
+    <fg=green>framework:
+        trusted_hosts: ['^www\.example\.com$', '^example\.com$']</>
+
+    Without it, OAuth is not available (404, OAuth tokens refused, a warning in the log), except on localhost.
+
+    Behind a proxy that terminates HTTPS, set <comment>framework.trusted_proxies</> too: OAuth is served over HTTPS only
+    (or on localhost). List only the real proxies there: the client IP, the host and the scheme come from their
+    X-Forwarded-* headers.
+
+  * Protect the MCP server: add these firewalls to <comment>config/packages/security.yaml</>, before the other
+    firewalls, and this rule at the top of access_control (the first rule that matches wins):
 
     <fg=green>firewalls:
+        austral_mcp_oauth:
+            pattern:        ^/(mcp/oauth/|\.well-known/oauth-)
+            security:       false
         austral_mcp:
             pattern:        ^/mcp$
             stateless:      true
             provider:       austral_security_user
             user_checker:   austral.security.user_checker
+            entry_point:    austral.mcp.authentication_entry_point
             access_token:
-                token_handler: austral.mcp.access_token_handler
+                token_handler:      austral.mcp.token_handler
+                failure_handler:    austral.mcp.authentication_entry_point
 
     access_control:
         - { path: ^/mcp$, roles: IS_AUTHENTICATED_FULLY }</>
 
-  * Restrict the hosts of the site in <comment>config/packages/framework.yaml</> (the MCP server does not check the
-    host, Symfony accepts any host without this option):
-
-    <fg=green>framework:
-        trusted_hosts: ['^www\.example\.com$', '^example\.com$']</>
+    The token handler accepts the personal access tokens and, when <comment>austral_mcp.oauth.enabled</> is true, the
+    OAuth access tokens. The consent of OAuth is a page of the admin (<comment>/austral-admin/mcp/authorize</>): it
+    uses the firewall and the access rules of the admin, nothing to add.
 
   * If Composer asks whether to trust the plugin php-http/discovery (dependency of mcp/sdk), it is not needed:
     <comment>composer config allow-plugins.php-http/discovery false</>
 
-  * Create the table of the access tokens:
+  * Create the tables of the access tokens and of OAuth (clients, authorizations, codes, tokens):
     1. <comment>php bin/console doctrine:migrations:diff</>
     2. <comment>php bin/console doctrine:migrations:migrate</>
 
   * Expose the modules of the admin to the AI in <comment>config/packages/austral_mcp.yaml</> (none by default).
 
-  * Create a token for a user and give it to the AI (header "Authorization: Bearer <token>"), it is shown once:
-    <comment>php bin/console austral:mcp:token:create you@example.com --name="Claude"</>
-    The URL of the connector is <comment>https://your-site/mcp</>.
+  * Connect an AI:
+    - OAuth: add the connector <comment>https://your-site/mcp</> in Claude, ChatGPT…; the user logs in the admin and
+      allows the application. The hosts of the redirect URIs allowed are claude.ai, chatgpt.com and localhost: add
+      the others in <comment>austral_mcp.oauth.allowed_redirect_hosts</>.
+    - Personal token: created in "My account" of the admin, or for a user with
+      <comment>php bin/console austral:mcp:token:create you@example.com --name="Claude"</> (shown once, header
+      "Authorization: Bearer <token>").
+
+  * Purge the OAuth codes, tokens and clients no longer used, once a day (cron or scheduler):
+    <comment>php bin/console austral:mcp:oauth:purge</>
 
   * Read the documentation at <comment>https://github.com/austral-project/mcp-bundle</>

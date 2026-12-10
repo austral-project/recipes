@@ -15,6 +15,33 @@ austral_mcp:
     #       extra_actions:
     #           publish:    App\Mcp\News\PublishAction     # implements McpModuleActionInterface
 
-    # Class of the application (src/Entity/Austral/McpBundle): this is the default
+    # Authorization server (OAuth 2.1) for the connectors of the AI (Claude, ChatGPT, Mistral…): the user connects
+    # the AI with his account of the admin, without token to copy. Needs framework.trusted_hosts (see the end of the
+    # installation: without it, OAuth is not available, except on localhost) and the firewalls of the recipe.
+    # Disabled: the personal access tokens only.
+    oauth:
+        enabled:                    true
+    #   access_token_lifetime:      3600        # seconds (5 minutes to 1 day)
+    #   refresh_token_lifetime:     2592000     # seconds, from the last refresh (1 hour to 90 days)
+    #   code_lifetime:              60          # seconds (10 to 600)
+    #   # Hosts of the redirect URIs of the clients, compared without the port; this list replaces the default one
+    #   allowed_redirect_hosts:     [ claude.ai, chatgpt.com, localhost, 127.0.0.1 ]
+    #   purge:
+    #       unused_client_days:     30          # austral:mcp:oauth:purge deletes the clients unused since then
+
+    # Classes of the application (src/Entity/Austral/McpBundle): these are the defaults
     # entities:
-    #     access_token:   App\Entity\Austral\McpBundle\McpAccessToken
+    #     access_token:           App\Entity\Austral\McpBundle\McpAccessToken
+    #     oauth_client:           App\Entity\Austral\McpBundle\McpOAuthClient
+    #     oauth_authorization:    App\Entity\Austral\McpBundle\McpOAuthAuthorization
+    #     oauth_code:             App\Entity\Austral\McpBundle\McpOAuthCode
+    #     oauth_token:            App\Entity\Austral\McpBundle\McpOAuthToken
+
+# The registrations of OAuth clients are limited by client IP: 20 an hour by default (sliding window), to change if
+# needed (many users connecting through the same AI share its IP addresses).
+# framework:
+#     rate_limiter:
+#         austral_mcp_oauth_registration:
+#             policy:     sliding_window
+#             limit:      20
+#             interval:   '1 hour'
