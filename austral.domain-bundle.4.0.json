@@ -42,8 +42,9 @@
                 "src/Entity/Austral/DomainBundle/Domain.php": {
                     "contents": [
                         "<?php",
+                        "",
                         "/*",
-                        " * This file is autogenerate and part of the Austral Domain Bundle package.",
+                        " * This file is part of the Austral Domain Bundle package.",
                         " *",
                         " * (c) Austral <support@austral.dev>",
                         " *",
@@ -51,10 +52,12 @@
                         " * file that was distributed with this source code.",
                         " */",
                         "",
+                        "declare(strict_types=1);",
+                        "",
                         "namespace App\\Entity\\Austral\\DomainBundle;",
                         "",
                         "use Austral\\DomainBundle\\Entity\\Domain as BaseDomain;",
-                        "",
+                        "use Austral\\DomainBundle\\Repository\\DomainRepository;",
                         "use Doctrine\\ORM\\Mapping as ORM;",
                         "",
                         "/**",
@@ -62,26 +65,18 @@
                         " *",
                         " * @author Matthieu Beurel <matthieu@austral.dev>",
                         " */",
-                        "#[ORM\\Table(name: \"austral_http_domain\")]",
-                        "#[ORM\\Entity(repositoryClass: \\Austral\\DomainBundle\\Repository\\DomainRepository::class)]",
+                        "#[ORM\\Table(name: 'austral_http_domain')]",
+                        "#[ORM\\Entity(repositoryClass: DomainRepository::class)]",
                         "#[ORM\\HasLifecycleCallbacks]",
                         "class Domain extends BaseDomain",
                         "{",
-                        "  /**",
-                        "   * Domain constructor.",
-                        "   * @throws \\Exception",
-                        "   */",
-                        "  public function __construct()",
-                        "  {",
-                        "    parent::__construct();",
-                        "  }",
                         "}",
                         ""
                     ],
                     "executable": false
                 }
             },
-            "ref": "2fbd8d12ec7f0f294a4113ae529dcc1e700b7d61"
+            "ref": "94f96ab9b1a5e95560043f30cef3c5218452ecdc"
         }
     }
 }
