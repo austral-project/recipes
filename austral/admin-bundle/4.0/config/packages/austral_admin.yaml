@@ -1,5 +1,9 @@
 austral_admin:
     path:                   /austral-admin   # prefix of the URLs, also the parameter %austral_admin.path%
+    # Admin on its own host (subdomain): its routes only answer on it, "path" can then be "/"; also the
+    # parameter %austral_admin.host% (empty without host). Add "host" to the firewall and the access rules
+    # (post-install, README "Admin on a subdomain").
+    # host:                 admin.example.com
     name:                   Austral          # name of the project in the admin
 
     languages:
@@ -21,6 +25,7 @@ austral_admin:
     #     # Login pages: image of the right column (path or URL), null for no image
     #     background:       /bundles/australdesign/images/austral.jpg
     #     # Link "Back to the website" at the bottom of the login pages, null to hide it
+    #     # (with a host, the absolute URL of the website: https://www.example.com/)
     #     website_url:      /
     #     # Credits line at the bottom of the login pages, hidden when the label is null
     #     credits:

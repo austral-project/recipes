@@ -1,0 +1,26 @@
+  * The files of the fields with the <comment>private</> visibility are stored in <comment>storage/</> (outside of
+    <comment>public/</>) and served only to the users granted by a voter on <comment>AUSTRAL_FILE_ACCESS</>
+    (default: <comment>ROLE_ADMIN_ACCESS</>). A firewall of <comment>config/packages/security.yaml</> must cover the
+    routes <comment>/thumbnail</> and <comment>/download</>: without it, a refused access is a 500 instead of the login
+    page or a 403.
+
+  * With Docker, keep <comment>storage/</> in a volume, like <comment>public/uploads/</>, so the private files survive
+    a new container.
+
+  * In production behind nginx, let nginx send the private files: add an internal location (headers to check on
+    your nginx), then enable <comment>austral_entity_file.private.x_accel_redirect</>, only once this location
+    exists:
+
+    <fg=green>location /protected-uploads/ {
+        internal;
+        alias /var/www/html/storage/;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Cache-Control "private, no-cache" always;
+        add_header Content-Security-Policy "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox" always;
+    }</>
+
+  * After changing the visibility of a field, move its files:
+    <comment>php bin/console austral:entity-file:visibility --dry-run</>
+    <comment>php bin/console austral:entity-file:visibility</>
+
+  * Read the documentation at <comment>https://github.com/austral-project/entity-file-bundle</>

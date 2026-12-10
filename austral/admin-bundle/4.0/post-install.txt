@@ -21,6 +21,22 @@
         - { path: '^%austral_admin.path%/(login|logout|password)', roles: PUBLIC_ACCESS }
         - { path: '^%austral_admin.path%', roles: ROLE_ADMIN_ACCESS }</>
 
+  * Admin on a subdomain (<comment>austral_admin.host: admin.example.com</>, the path can then be <comment>/</>): add
+    the host to the firewall and to the two access rules of the admin, the routes of the admin only answer on it:
+
+    <fg=green>firewalls:
+        austral_admin:
+            pattern:        ^%austral_admin.path%
+            host:           '%austral_admin.host%'
+            # ...
+    access_control:
+        - { path: '^%austral_admin.path%/(login|logout|password)', host: '%austral_admin.host%', roles: PUBLIC_ACCESS }
+        - { path: '^%austral_admin.path%', host: '%austral_admin.host%', roles: ROLE_ADMIN_ACCESS }</>
+
+    <comment>%austral_admin.host%</> is empty without host (every host). Set <comment>framework.trusted_hosts</> and
+    <comment>austral_admin.security.website_url</> (absolute URL of the website). Sharing the login with the website:
+    README, section "Admin on a subdomain".
+
   * Optional, in the same firewall: <comment>login_link</> (with <comment>austral_admin.security.login_link: true</>),
     <comment>login_throttling</> (symfony/rate-limiter) and <comment>remember_me</>; the mails need symfony/mailer
     and <comment>austral_admin.mail.from</>.
