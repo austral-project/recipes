@@ -22,8 +22,9 @@
                     "  * To send the emails with a worker (symfony/messenger), in <comment>config/packages/messenger.yaml</>",
                     "    uncomment the transport <comment>async</> and add to <comment>routing</>:",
                     "    <comment>'Austral\\EmailBundle\\Message\\EmailSenderMessage': async</>",
-                    "    then keep running <comment>php bin/console messenger:consume async</> and",
-                    "    <comment>php bin/console austral:tools:status-checker</>.",
+                    "    then keep running <comment>php bin/console messenger:consume async</>. The worker is seen by its heartbeat: when",
+                    "    it runs in another container than the web server, share the pool <comment>austral_tools.status.cache_pool</>",
+                    "    (e.g. a pool <comment>cache.adapter.doctrine_dbal</> or Redis).",
                     "",
                     "  * Coming from the 3.1: enable the templates (<comment>is_enabled</>) and convert the addresses stored in the",
                     "    database with the SQL queries of <comment>vendor/austral/email-bundle/UPGRADE-4.0.md</>.",
@@ -38,7 +39,7 @@
                 "config/packages/austral_email.yaml": {
                     "contents": [
                         "austral_email:",
-                        "    # Sends with Messenger when a worker \"messenger:consume\" runs (seen by austral:tools:status-checker), at once otherwise",
+                        "    # Sends with Messenger when a worker \"messenger:consume\" runs (seen by its heartbeat, austral_tools.status), at once otherwise",
                         "    async:              true",
                         "    # An unknown template is created disabled when an email is sent (needs defaults.from)",
                         "    create_not_exist:   true",
@@ -177,7 +178,7 @@
                     "executable": false
                 }
             },
-            "ref": "f872a77cc1b041bb02e56a573965bad594855778"
+            "ref": "27f957dc1808f90b4c3052f3fd507574d77b259a"
         }
     }
 }

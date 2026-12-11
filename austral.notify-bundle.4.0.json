@@ -30,8 +30,9 @@
                     "  * To send the notifications with a worker (symfony/messenger), in <comment>config/packages/messenger.yaml</>",
                     "    uncomment the transport <comment>async</> and add to <comment>routing</>:",
                     "    <comment>'Austral\\NotifyBundle\\Message\\PushMessage': async</>",
-                    "    then keep running <comment>php bin/console messenger:consume async</> and",
-                    "    <comment>php bin/console austral:tools:status-checker</>.",
+                    "    then keep running <comment>php bin/console messenger:consume async</>. The worker is seen by its heartbeat: when",
+                    "    it runs in another container than the web server, share the pool <comment>austral_tools.status.cache_pool</>",
+                    "    (e.g. a pool <comment>cache.adapter.doctrine_dbal</> or Redis).",
                     "",
                     "  * SMS, chat and notifications: configure the transports of symfony/notifier",
                     "    (<comment>framework.notifier</>: texter_transports, chatter_transports, channel_policy).",
@@ -65,7 +66,7 @@
                 "config/packages/austral_notify.yaml": {
                     "contents": [
                         "austral_notify:",
-                        "    # Push sends with Messenger when a worker \"messenger:consume\" runs (seen by austral:tools:status-checker), at once otherwise",
+                        "    # Push sends with Messenger when a worker \"messenger:consume\" runs (seen by its heartbeat, austral_tools.status), at once otherwise",
                         "    async:              true",
                         "    mercure:",
                         "        # Cookie of the subscriber, template parameter \"mercure\" and updates of the pages",
@@ -98,7 +99,7 @@
                     "executable": false
                 }
             },
-            "ref": "f8d7b8316fc9750f722e512391c6296f5b650b9a"
+            "ref": "3883a6784ff287497c5dca0859e76e4ed5694d03"
         }
     }
 }
