@@ -1,0 +1,39 @@
+austral_content_block:
+    # Render channels, by name: format html (Twig templates of the components) or json (serialised value objects).
+    # The channel "web" is always there. A component is offered on a channel only if it has a template for it.
+    # channels:
+    #     email: { format: html, label: Email }
+
+    # Folder of the templates of the components, relative to templates/ (default: content-block/)
+    # template_root: content-block/
+    # Twig namespaces allowed in the templates of the components (AustralContentBlock is always allowed)
+    # template_namespaces: ['App']
+
+    # Responsive breakpoints, mobile first (default: lg "Desktop"); the widths stay in the SCSS
+    # breakpoints:
+    #     md: { label: Tablet }
+
+    # Style axes: the defaults are merged with the ones of the project; "enabled: false" removes a default axis
+    # style_axes:
+    #     theme: { responsive: false, values: [light, dark] }
+    #     visibility: { enabled: false }
+
+    # Cache of the blocks (also needs austral_cache.enabled)
+    cache:
+        enabled: true
+
+    # Hosts accepted by the field types "embed" and "video" (YouTube, Vimeo, Google and OpenStreetMap by default)
+    # embed:
+    #     allowed_hosts: ['www.youtube.com', 'player.vimeo.com']
+
+    # Classes of the application (src/Entity/Austral/ContentBlockBundle)
+    entities:
+        component:              App\Entity\Austral\ContentBlockBundle\Component
+        component_value:        App\Entity\Austral\ContentBlockBundle\ComponentValue
+        editor_component:       App\Entity\Austral\ContentBlockBundle\EditorComponent
+        editor_component_type:  App\Entity\Austral\ContentBlockBundle\EditorComponentType
+        library:                App\Entity\Austral\ContentBlockBundle\Library
+        library_translate:      App\Entity\Austral\ContentBlockBundle\LibraryTranslate
+        navigation:             App\Entity\Austral\ContentBlockBundle\Navigation
+        navigation_translate:   App\Entity\Austral\ContentBlockBundle\NavigationTranslate
+        guideline:              App\Entity\Austral\ContentBlockBundle\Guideline

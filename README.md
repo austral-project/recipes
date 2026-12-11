@@ -37,6 +37,7 @@ recipe.
 | `austral/email-bundle` | `config/packages/austral_email.yaml`, the entities `EmailTemplate`, `EmailTemplateTranslate`, `EmailHistory` |
 | `austral/log-bundle` | `config/packages/austral_log.yaml`, the entities `ErrorLog`, `ErrorOccurrence` |
 | `austral/domain-bundle` | `config/packages/austral_domain.yaml`, the entity `Domain` |
+| `austral/content-block-bundle` | `config/packages/austral_content_block.yaml` (channels, breakpoints, style axes, cache), the entities `Component`, `ComponentValue`, `EditorComponent`, `EditorComponentType`, `Library`, `LibraryTranslate`, `Navigation`, `NavigationTranslate`, `Guideline` |
 | `austral/graphic-items-bundle` | `config/packages/austral_graphic_items.yaml` (libraries of pictos of the project), `config/routes/austral_graphic_items.yaml`, the entities `Item`, `ItemCategory` |
 | `austral/elastic-search-bundle` | `config/packages/austral_elastic_search.yaml`, `ELASTICSEARCH_URL` in `.env` |
 | `austral/security-bundle` | `config/packages/austral_security.yaml`, the entities `User`, `Role`, `Group` |
