@@ -1,5 +1,5 @@
 austral_notify:
-    # Push sends with Messenger when a worker "messenger:consume" runs (seen by austral:tools:status-checker), at once otherwise
+    # Push sends with Messenger when a worker "messenger:consume" runs (seen by its heartbeat, austral_tools.status), at once otherwise
     async:              true
     mercure:
         # Cookie of the subscriber, template parameter "mercure" and updates of the pages
