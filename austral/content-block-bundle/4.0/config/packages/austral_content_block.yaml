@@ -36,4 +36,3 @@ austral_content_block:
         library_translate:      App\Entity\Austral\ContentBlockBundle\LibraryTranslate
         navigation:             App\Entity\Austral\ContentBlockBundle\Navigation
         navigation_translate:   App\Entity\Austral\ContentBlockBundle\NavigationTranslate
-        guideline:              App\Entity\Austral\ContentBlockBundle\Guideline
