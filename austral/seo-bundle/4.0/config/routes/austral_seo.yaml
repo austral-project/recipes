@@ -1,0 +1,4 @@
+# Sitemaps (/sitemap.xml, /sitemap-{context}-{page}.xml), /robots.txt and the password form of the protected URLs
+# (POST /austral-seo/unlock), at the root of the site
+austral_seo:
+    resource: '@AustralSeoBundle/config/routes.yaml'

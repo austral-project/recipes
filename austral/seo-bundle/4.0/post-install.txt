@@ -1,0 +1,21 @@
+  * Create the tables of the URLs, redirections and password lists:
+    1. <comment>php bin/console doctrine:migrations:diff</>
+    2. <comment>php bin/console doctrine:migrations:migrate</>
+
+  * Coming from the 3.1: the schema changes (object_class / object_id, domain_id, password lists): read
+    <comment>vendor/austral/seo-bundle/UPGRADE-4.0.md</> before the diff; the data are moved by
+    <comment>austral/upgrade-bundle</>.
+
+  * Set <comment>framework.trusted_hosts</> (the sitemaps are cached by host) and, behind a proxy,
+    <comment>framework.trusted_proxies</>. Delete <comment>public/robots.txt</> and <comment>public/sitemap.xml</>.
+
+  * Add <comment>#[UrlParameterObject]</> to the entities with a page, then generate their URLs:
+    <comment>php bin/console austral:seo:generate</>
+
+  * Render the SEO of the pages with <comment><twig:Austral:SeoHead /></> and the links with
+    <comment>austral_path(object)</>.
+
+  * With admin-bundle: create the roles of the new modules:
+    <comment>php bin/console austral:admin:roles</>
+
+  * Read the documentation at <comment>https://github.com/austral-project/seo-bundle</>

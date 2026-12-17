@@ -1,0 +1,36 @@
+austral_seo:
+    # Languages of the site on a single domain (the default locale of the application when empty).
+    # With domain-bundle, the domains give the languages and the hosts.
+    # languages: [fr, en]
+
+    # defaults:
+    #     index: true
+    #     follow: true
+    #     title_suffix: '| My site'
+    #     title_suffix_homepage: ~
+
+    # Routes of the pages (parameter "slug") and of the homepage
+    # routes:
+    #     page: austral_website_page
+    #     homepage: austral_website_homepage
+
+    redirection:
+        # A redirection is created when the path of a URL changes
+        auto: true
+        # Hosts allowed as destination of an absolute redirection
+        allowed_domains: []
+
+    protection:
+        # Role of the users who open every protected URL (ROLE_ROOT always does)
+        role: ROLE_SEO_PROTECTED_ACCESS
+
+    robots:
+        # Robots of the AI: open, cited (search and citation, no training) or closed
+        ai_profile: open
+
+# The entities of the application are src/Entity/Austral/SeoBundle/*.php (the default). Other classes:
+# parameters:
+#     austral.entity.url_parameter.class: App\Entity\UrlParameter
+#     austral.entity.redirection.class: App\Entity\Redirection
+#     austral.entity.password_list.class: App\Entity\PasswordList
+#     austral.entity.password.class: App\Entity\Password
