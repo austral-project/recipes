@@ -42,6 +42,9 @@
         ],
         "austral/security-bundle": [
             "4.0"
+        ],
+        "austral/seo-bundle": [
+            "4.0"
         ]
     },
     "recipe-conflicts": [],
