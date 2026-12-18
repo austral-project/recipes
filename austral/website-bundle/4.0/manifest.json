@@ -1,0 +1,21 @@
+{
+    "bundles": {
+        "Austral\\WebsiteBundle\\AustralWebsiteBundle": ["all"]
+    },
+    "copy-from-recipe": {
+        "config/": "%CONFIG_DIR%/",
+        "src/": "%SRC_DIR%/"
+    },
+    "add-lines": [
+        {
+            "file": "config/routes.yaml",
+            "position": "bottom",
+            "warn_if_missing": true,
+            "content": [
+                "",
+                "austral_website:",
+                "    resource: '@AustralWebsiteBundle/config/routes.yaml'"
+            ]
+        }
+    ]
+}

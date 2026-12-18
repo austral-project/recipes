@@ -1,0 +1,29 @@
+  * The routes of the pages (<comment>austral_website</>) were added at the END of <comment>config/routes.yaml</>: keep them
+    last, the route /{slug} takes the paths that no route before it took. Without config/routes.yaml, add at its end:
+
+    <fg=green>austral_website:
+        resource: '@AustralWebsiteBundle/config/routes.yaml'</>
+
+  * Coming from the 3.1: delete your old <comment>austral_website</> block of config/routes.yaml (path
+    <comment>Resources/config/routes/website.yaml</>), or YAML stops on a duplicate key.
+
+  * Create the tables of the pages and of the variables (the tables of the 3.1 are kept as they are):
+    1. <comment>php bin/console doctrine:migrations:diff</>
+    2. <comment>php bin/console doctrine:migrations:migrate</>
+
+  * Coming from the 3.1: read <comment>vendor/austral/website-bundle/UPGRADE-4.0.md</> before the diff (tables of the
+    tracking, social columns, handler, routes).
+
+  * Generate the URLs of the pages:
+    <comment>php bin/console austral:seo:generate</>
+
+  * Give your templates in <comment>austral_website.templates</> and your handler in <comment>src/Handler/WebsiteHandler.php</>.
+
+  * To show the drafts on the website to the users of the admin (<comment>austral_website.draft_role</>), the firewall
+    of the website must share the security context of the firewall of the admin (<comment>context</>, see the README of
+    admin-bundle, "Sharing the login with the website").
+
+  * With admin-bundle: create the roles of the modules:
+    <comment>php bin/console austral:admin:roles</>
+
+  * Read the documentation at <comment>https://github.com/austral-project/website-bundle</>

@@ -1,0 +1,21 @@
+austral_website:
+    # Handler of the website of the application (src/Handler/WebsiteHandler.php)
+    handler: App\Handler\WebsiteHandler
+
+    # Role of the users who see the draft pages (private, not indexed); null: nobody.
+    # The firewall of the website must know the user of the admin (same security context).
+    draft_role: ROLE_ADMIN_ACCESS
+
+    # Templates of the pages, by name (the column "template" of the pages, "default" when it is empty);
+    # isChoice: offered in the admin (label: translation key choices.templates.<name> of the domain austral).
+    # Without "default", the empty template of the bundle is used: give your own.
+    # templates:
+    #     default: { isChoice: true, path: 'website/page.html.twig' }
+
+# The entities of the application are src/Entity/Austral/WebsiteBundle/*.php (the default). Other classes:
+# parameters:
+#     austral.entity.page.class: App\Entity\Page
+#     austral.entity.page_translate.class: App\Entity\PageTranslate
+#     austral.entity.config.class: App\Entity\Config
+#     austral.entity.config_translate.class: App\Entity\ConfigTranslate
+#     austral.entity.config_value_by_domain.class: App\Entity\ConfigValueByDomain
