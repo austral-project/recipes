@@ -21,8 +21,6 @@ use Doctrine\ORM\Mapping as ORM;
  * Austral ConfigValueByDomain Entity.
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
- *
- * @extends BaseConfigValueByDomain<object>
  */
 #[ORM\Table(name: 'austral_website_config_value_by_domain')]
 #[ORM\Entity(repositoryClass: ConfigValueByDomainRepository::class)]
