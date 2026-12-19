@@ -1,0 +1,69 @@
+{
+    "manifests": {
+        "austral/http-bundle": {
+            "manifest": {
+                "bundles": {
+                    "Austral\\HttpBundle\\AustralHttpBundle": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/"
+                }
+            },
+            "files": {
+                "config/packages/austral_http.yaml": {
+                    "contents": [
+                        "austral_http:",
+                        "    protocol:           https       # default: https",
+                        "    default_language:   en          # default: en",
+                        "    languages:          [ en ]",
+                        "    env:",
+                        "        current:        prod        # default: prod",
+                        "        list:           [ prod ]",
+                        "    compression_gzip:",
+                        "        default:        true        # gzip / deflate compression of the responses",
+                        "        # admin:        true        # read by admin-bundle for the administration requests",
+                        "        # website:      true        # read by website-bundle for the website requests",
+                        "",
+                        "    # Content Security Policy by context: default applies to every request; admin and website are set by",
+                        "    # admin-bundle and website-bundle and take from default every value that they do not set.",
+                        "    content_security_policy:",
+                        "        default:",
+                        "            enabled:        true",
+                        "            report_only:    true    # reports the violations without blocking; false once the reports are clean",
+                        "            report:         true    # needs config/routes/austral_http.yaml",
+                        "        # admin:",
+                        "        #     directives:",
+                        "        #         img-src:  [ \"'self'\", \"data:\", \"blob:\" ]",
+                        "        # website:",
+                        "        #     report_only:  false",
+                        "        #     directives:",
+                        "        #         script-src: [ \"'self'\", \"'nonce'\", \"https://www.googletagmanager.com\" ]",
+                        "",
+                        "    # Security headers by context (header: value, ~ removes a default header)",
+                        "    # security_headers:",
+                        "    #     default:",
+                        "    #         X-Frame-Options:  SAMEORIGIN",
+                        "    #     website:",
+                        "    #         Strict-Transport-Security: 'max-age=31536000; includeSubDomains'",
+                        "",
+                        "    content_security_policy_report:",
+                        "        log_level:          warning # channel austral_csp: keep it out of the alert handlers",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "config/routes/austral_http.yaml": {
+                    "contents": [
+                        "austral_http:",
+                        "    resource: '@AustralHttpBundle/Resources/config/routes.yaml'",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "8c8c43a39cd3c71c83d55b38c1512ec405f0ec9d"
+        }
+    }
+}
