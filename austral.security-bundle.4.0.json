@@ -23,6 +23,9 @@
                     "    1. <comment>php bin/console doctrine:migrations:diff</>",
                     "    2. <comment>php bin/console doctrine:migrations:migrate</>",
                     "",
+                    "    The columns <comment>two_factor_*</> of the users are needed even without the two-factor authentication: an",
+                    "    application that updates the bundle runs these two commands too.",
+                    "",
                     "  * Create a root user:",
                     "    <comment>php bin/console austral:security:user --email=you@example.com --root --create</>",
                     "",
@@ -42,6 +45,15 @@
                         "    password_reset:",
                         "        lifetime:           3600    # seconds a reset link is valid (60 minimum)",
                         "        request_interval:   60      # seconds before a new link can be requested for the same user",
+                        "",
+                        "    # Two-factor authentication: \"two_factor\" in the firewall of security.yaml and, for the admin,",
+                        "    # austral_admin.security.two_factor (README)",
+                        "    two_factor:",
+                        "        issuer:             Austral         # name of the account in the authenticator application",
+                        "        # 32 random bytes in base64: openssl rand -base64 32. Losing it resets the two-factor authentication",
+                        "        encryption_key:     '%env(default::AUSTRAL_TWO_FACTOR_KEY)%'",
+                        "        # methods:          [ totp, email ] # an authenticator application or a code by email, one by user",
+                        "        # required_roles:   [ ROLE_ADMIN_ACCESS ] # these users must enable it (role hierarchy included)",
                         "",
                         "    # The login link is enabled by \"login_link\" in the firewall of security.yaml (and, for the admin, by",
                         "    # austral_admin.security.login_link)",
@@ -171,7 +183,7 @@
                     "executable": false
                 }
             },
-            "ref": "0c617e6ed5b80b69763a060e03c15cc43dcfd0d9"
+            "ref": "9deb49333462cc2f5fd63b08a25fda4e5dd755a9"
         }
     }
 }

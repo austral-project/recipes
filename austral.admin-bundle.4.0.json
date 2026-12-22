@@ -61,6 +61,27 @@
                     "    <comment>login_throttling</> (symfony/rate-limiter) and <comment>remember_me</>; the mails need symfony/mailer",
                     "    and <comment>austral_admin.mail.from</>.",
                     "",
+                    "  * Two-factor authentication (optional): set <comment>AUSTRAL_TWO_FACTOR_KEY</> (<comment>openssl rand -base64 32</>) in",
+                    "    the environment and <comment>austral_admin.security.two_factor: true</>, then in <comment>security.yaml</>, the",
+                    "    access rule <info>before</> the other ones:",
+                    "",
+                    "    <fg=green>firewalls:",
+                    "        austral_admin:",
+                    "            two_factor:",
+                    "                auth_form_path:         austral_admin_security_two_factor",
+                    "                check_path:             austral_admin_security_two_factor_check",
+                    "                default_target_path:    austral_admin_index",
+                    "                enable_csrf:            true",
+                    "    access_control:",
+                    "        - { path: '^%austral_admin.path%/login/2fa', roles: IS_AUTHENTICATED_2FA_IN_PROGRESS }</>",
+                    "",
+                    "    With <comment>remember_me</>, add <comment>trustedTokenVersion</> to its <comment>signature_properties</>. The",
+                    "    trusted devices need <comment>APP_SECRET</>. A firewall that shares the context of the admin needs",
+                    "    <comment>two_factor</> too.",
+                    "",
+                    "  * Delete <comment>config/routes/scheb_2fa.yaml</> if the recipe of scheb/2fa-bundle created it: the pages of the",
+                    "    two-factor authentication are those of the admin.",
+                    "",
                     "  * Build the styles and the scripts of the admin (Node.js 22.18 or 24.11 and higher):",
                     "",
                     "    <comment>npm install</>",
@@ -105,6 +126,7 @@
                         "    # security:",
                         "    #     password_reset:   true             # pages \"password forgotten\" and \"reset\", need mail.from",
                         "    #     login_link:       true             # page \"login link\", needs login_link in the firewall and mail.from",
+                        "    #     two_factor:       true             # two-factor authentication, needs two_factor in the firewall (post-install)",
                         "    #     # Login pages: image of the right column (path or URL), null for no image",
                         "    #     background:       /bundles/australdesign/images/austral.jpg",
                         "    #     # Link \"Back to the website\" at the bottom of the login pages, null to hide it",
@@ -194,7 +216,7 @@
                     "executable": false
                 }
             },
-            "ref": "a44b8bc531ad91161d2e59bd9b8fee1335355d65"
+            "ref": "5022299c49103f2db6e07ef72583ba40a390e551"
         }
     }
 }
