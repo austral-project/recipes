@@ -41,6 +41,27 @@
     <comment>login_throttling</> (symfony/rate-limiter) and <comment>remember_me</>; the mails need symfony/mailer
     and <comment>austral_admin.mail.from</>.
 
+  * Two-factor authentication (optional): set <comment>AUSTRAL_TWO_FACTOR_KEY</> (<comment>openssl rand -base64 32</>) in
+    the environment and <comment>austral_admin.security.two_factor: true</>, then in <comment>security.yaml</>, the
+    access rule <info>before</> the other ones:
+
+    <fg=green>firewalls:
+        austral_admin:
+            two_factor:
+                auth_form_path:         austral_admin_security_two_factor
+                check_path:             austral_admin_security_two_factor_check
+                default_target_path:    austral_admin_index
+                enable_csrf:            true
+    access_control:
+        - { path: '^%austral_admin.path%/login/2fa', roles: IS_AUTHENTICATED_2FA_IN_PROGRESS }</>
+
+    With <comment>remember_me</>, add <comment>trustedTokenVersion</> to its <comment>signature_properties</>. The
+    trusted devices need <comment>APP_SECRET</>. A firewall that shares the context of the admin needs
+    <comment>two_factor</> too.
+
+  * Delete <comment>config/routes/scheb_2fa.yaml</> if the recipe of scheb/2fa-bundle created it: the pages of the
+    two-factor authentication are those of the admin.
+
   * Build the styles and the scripts of the admin (Node.js 22.18 or 24.11 and higher):
 
     <comment>npm install</>

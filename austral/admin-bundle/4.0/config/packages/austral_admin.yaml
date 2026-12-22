@@ -22,6 +22,7 @@ austral_admin:
     # security:
     #     password_reset:   true             # pages "password forgotten" and "reset", need mail.from
     #     login_link:       true             # page "login link", needs login_link in the firewall and mail.from
+    #     two_factor:       true             # two-factor authentication, needs two_factor in the firewall (post-install)
     #     # Login pages: image of the right column (path or URL), null for no image
     #     background:       /bundles/australdesign/images/austral.jpg
     #     # Link "Back to the website" at the bottom of the login pages, null to hide it
