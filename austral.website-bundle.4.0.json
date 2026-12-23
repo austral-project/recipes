@@ -37,6 +37,10 @@
                     "  * Coming from the 3.1: read <comment>vendor/austral/website-bundle/UPGRADE-4.0.md</> before the diff (tables of the",
                     "    tracking, social columns, handler, routes).",
                     "",
+                    "  * Create the container of the hero banner of the pages (area \"hero\" of <comment>austral_website.page_areas</>; remove the",
+                    "    area for a website without hero banner):",
+                    "    <comment>php bin/console austral:website:hero-banner</>",
+                    "",
                     "  * Generate the URLs of the pages:",
                     "    <comment>php bin/console austral:seo:generate</>",
                     "",
@@ -68,6 +72,14 @@
                         "    # Without \"default\", the empty template of the bundle is used: give your own.",
                         "    # templates:",
                         "    #     default: { isChoice: true, path: 'website/page.html.twig' }",
+                        "",
+                        "    # Areas of content blocks of the pages, by name, with their own editor before the content (area \"master\"),",
+                        "    # rendered in the template of the page: {{ austral_content_block(currentPage, 'hero') }}",
+                        "    # label: translation key (domain austral) or text; containers: keynames of the containers accepted (all by",
+                        "    # default); max: their maximum number.",
+                        "    page_areas:",
+                        "        # Hero banner: its container is created by \"php bin/console austral:website:hero-banner\"",
+                        "        hero: { containers: ['hero-banner'], max: 1 }",
                         "",
                         "# The entities of the application are src/Entity/Austral/WebsiteBundle/*.php (the default). Other classes:",
                         "# parameters:",
@@ -442,7 +454,7 @@
                     "executable": false
                 }
             },
-            "ref": "60ce8652bf3232a4b63338ae4a8648f4c78d87fc"
+            "ref": "ffbebdc48e22a6c972597de03cd341467b62335c"
         }
     }
 }
