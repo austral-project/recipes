@@ -97,13 +97,13 @@
                     "contents": [
                         "# Thumbnails (austral_entity_file_thumbnail) and downloads (austral_entity_file_download) of the files",
                         "austral_entity_file:",
-                        "    resource: '@AustralEntityFileBundle/Resources/config/routes.yaml'",
+                        "    resource: '@AustralEntityFileBundle/config/routes.yaml'",
                         ""
                     ],
                     "executable": false
                 }
             },
-            "ref": "20b9068d1413422fab47cfa7533c8af5d2bf6823"
+            "ref": "1b8d59c0174f22b9614038bb27e172325d871660"
         }
     }
 }

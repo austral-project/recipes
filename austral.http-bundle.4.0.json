@@ -57,13 +57,13 @@
                 "config/routes/austral_http.yaml": {
                     "contents": [
                         "austral_http:",
-                        "    resource: '@AustralHttpBundle/Resources/config/routes.yaml'",
+                        "    resource: '@AustralHttpBundle/config/routes.yaml'",
                         ""
                     ],
                     "executable": false
                 }
             },
-            "ref": "8c8c43a39cd3c71c83d55b38c1512ec405f0ec9d"
+            "ref": "1aa14144d015ab9b75accc5b643171089563d255"
         }
     }
 }
