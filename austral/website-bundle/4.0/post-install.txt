@@ -15,6 +15,10 @@
   * Coming from the 3.1: read <comment>vendor/austral/website-bundle/UPGRADE-4.0.md</> before the diff (tables of the
     tracking, social columns, handler, routes).
 
+  * Create the container of the hero banner of the pages (area "hero" of <comment>austral_website.page_areas</>; remove the
+    area for a website without hero banner):
+    <comment>php bin/console austral:website:hero-banner</>
+
   * Generate the URLs of the pages:
     <comment>php bin/console austral:seo:generate</>
 
