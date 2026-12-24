@@ -1,5 +1,6 @@
 {
     "bundles": {
+        "Austral\\EntityTranslateBundle\\AustralEntityTranslateBundle": ["all"],
         "Austral\\SeoBundle\\AustralSeoBundle": ["all"]
     },
     "copy-from-recipe": {

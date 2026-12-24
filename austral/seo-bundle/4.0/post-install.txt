@@ -1,4 +1,4 @@
-  * Create the tables of the URLs, redirections and password lists:
+  * Create the tables of the URLs, redirections, password lists and structured data (JSON-LD):
     1. <comment>php bin/console doctrine:migrations:diff</>
     2. <comment>php bin/console doctrine:migrations:migrate</>
 
@@ -14,6 +14,10 @@
 
   * Render the SEO of the pages with <comment><twig:Austral:SeoHead /></> and the links with
     <comment>austral_path(object)</>.
+
+  * The JSON-LD is set in the admin module "Structured data" (the <comment>Organization</> and the
+    <comment>WebSite</> of the homepage too: create their lines). Disable a type of the catalog in
+    <comment>config/packages/austral_seo.yaml</> (json_ld.types).
 
   * With admin-bundle: create the roles of the new modules:
     <comment>php bin/console austral:admin:roles</>

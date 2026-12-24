@@ -15,10 +15,11 @@ austral_website:
     # Areas of content blocks of the pages, by name, with their own editor before the content (area "master"),
     # rendered in the template of the page: {{ austral_content_block(currentPage, 'hero') }}
     # label: translation key (domain austral) or text; containers: keynames of the containers accepted (all by
-    # default); max: their maximum number.
+    # default); max: their maximum number; auto: a container added by the editor to each page, that cannot be
+    # removed or moved.
     page_areas:
         # Hero banner: its container is created by "php bin/console austral:website:hero-banner"
-        hero: { containers: ['hero-banner'], max: 1 }
+        hero: { containers: ['hero-banner'], max: 1, auto: hero-banner }
 
 # The entities of the application are src/Entity/Austral/WebsiteBundle/*.php (the default). Other classes:
 # parameters:

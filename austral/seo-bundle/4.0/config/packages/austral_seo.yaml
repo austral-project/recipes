@@ -28,9 +28,18 @@ austral_seo:
         # Robots of the AI: open, cited (search and citation, no training) or closed
         ai_profile: open
 
+    # JSON-LD (module "Structured data" of the admin): every type of the catalog is enabled; false disables one by its
+    # key (it disappears from the admin, its mappings are kept in the database but ignored)
+    # json_ld:
+    #     types:
+    #         faq_page: false
+
 # The entities of the application are src/Entity/Austral/SeoBundle/*.php (the default). Other classes:
 # parameters:
 #     austral.entity.url_parameter.class: App\Entity\UrlParameter
 #     austral.entity.redirection.class: App\Entity\Redirection
 #     austral.entity.password_list.class: App\Entity\PasswordList
 #     austral.entity.password.class: App\Entity\Password
+#     austral.entity.json_ld_mapping.class: App\Entity\JsonLdMapping
+#     austral.entity.json_ld_mapping_translate.class: App\Entity\JsonLdMappingTranslate
+#     austral.entity.json_ld_mapping_object.class: App\Entity\JsonLdMappingObject
