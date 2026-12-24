@@ -1,0 +1,4 @@
+  * <comment>AUSTRAL_HTTP_ENV</> is <comment>prod</>: the search engines can index this site. Set another value
+    (<comment>preprod</>, <comment>local</>...) in the <comment>.env.local</> of every site that is not the production.
+
+  * Read the documentation at <comment>https://github.com/austral-project/http-bundle</>

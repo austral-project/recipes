@@ -4,5 +4,9 @@
     },
     "copy-from-recipe": {
         "config/": "%CONFIG_DIR%/"
+    },
+    "env": {
+        "#1": "Environment of this site. Only the production is \"prod\": with it, the search engines can index the site. Another value (preprod, local...) in the .env.local of the other sites",
+        "AUSTRAL_HTTP_ENV": "prod"
     }
 }
