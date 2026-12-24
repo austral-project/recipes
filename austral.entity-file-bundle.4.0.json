@@ -66,8 +66,9 @@
                         "    #         width:  { min: 100, max: 10000 }",
                         "    #         height: { min: 100, max: 10000 }",
                         "",
-                        "    # Upload rules by name, merged with the default ones (default_image: 2M, images only; default_file: 2M, every",
-                        "    # MIME type). A list of mimeTypes replaces the default list. The configuration page of the admin",
+                        "    # Upload rules by name, merged with the default ones (default_image: 100M, JPEG, PNG, GIF and SVG; default_file:",
+                        "    # 100M, images, PDF, EPS, ZIP, RAR and application/octet-stream). A list of mimeTypes replaces the default list.",
+                        "    # upload_max_filesize and post_max_size of PHP still apply. The configuration page of the admin",
                         "    # (/austral-admin/status-configuration) warns about a rule without size.max or that accepts every MIME type.",
                         "    # uploads:",
                         "    #     default_image:",
@@ -103,7 +104,7 @@
                     "executable": false
                 }
             },
-            "ref": "1b8d59c0174f22b9614038bb27e172325d871660"
+            "ref": "59b39fb5ed2733931b5148c8440a1da32f70edc8"
         }
     }
 }
