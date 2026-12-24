@@ -1,0 +1,81 @@
+{
+    "manifests": {
+        "austral/http-bundle": {
+            "manifest": {
+                "bundles": {
+                    "Austral\\HttpBundle\\AustralHttpBundle": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/"
+                },
+                "env": {
+                    "#1": "Environment of this site. Only the production is \"prod\": with it, the search engines can index the site. Another value (preprod, local...) in the .env.local of the other sites",
+                    "AUSTRAL_HTTP_ENV": "prod"
+                },
+                "post-install-output": [
+                    "  * <comment>AUSTRAL_HTTP_ENV</> is <comment>prod</>: the search engines can index this site. Set another value",
+                    "    (<comment>preprod</>, <comment>local</>...) in the <comment>.env.local</> of every site that is not the production.",
+                    "",
+                    "  * Read the documentation at <comment>https://github.com/austral-project/http-bundle</>"
+                ]
+            },
+            "files": {
+                "config/packages/austral_http.yaml": {
+                    "contents": [
+                        "austral_http:",
+                        "    # Language of the pages without language: framework.default_locale when not set",
+                        "    # default_language: en",
+                        "    languages:          [ en ]",
+                        "    env:",
+                        "        # Environment of this site: with \"prod\", robots.txt (seo-bundle) lets the search engines index it.",
+                        "        # Set AUSTRAL_HTTP_ENV to another value on every other site (preprod, local...).",
+                        "        current:        '%env(AUSTRAL_HTTP_ENV)%'",
+                        "        list:           [ prod ]    # environments proposed for a domain (domain-bundle)",
+                        "    compression_gzip:               # pages of the administration and of the website",
+                        "        default:        true",
+                        "        # admin:        true        # pages of the administration, default when not set",
+                        "        # website:      true        # pages of the website, default when not set",
+                        "",
+                        "    # Content Security Policy by context: default applies to every request; admin and website are set by",
+                        "    # admin-bundle and website-bundle and take from default every value that they do not set.",
+                        "    content_security_policy:",
+                        "        default:",
+                        "            enabled:        true",
+                        "            report_only:    true    # reports the violations without blocking; false once the reports are clean",
+                        "            report:         true    # needs config/routes/austral_http.yaml",
+                        "        # admin:",
+                        "        #     directives:",
+                        "        #         img-src:  [ \"'self'\", \"data:\", \"blob:\" ]",
+                        "        # website:",
+                        "        #     report_only:  false",
+                        "        #     directives:",
+                        "        #         script-src: [ \"'self'\", \"'nonce'\", \"https://www.googletagmanager.com\" ]",
+                        "",
+                        "    # Security headers by context (header: value, ~ removes a default header)",
+                        "    # security_headers:",
+                        "    #     default:",
+                        "    #         X-Frame-Options:  SAMEORIGIN",
+                        "    #     website:",
+                        "    #         Strict-Transport-Security: 'max-age=31536000; includeSubDomains'",
+                        "",
+                        "    content_security_policy_report:",
+                        "        log_level:          warning # channel austral_csp: keep it out of the alert handlers",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "config/routes/austral_http.yaml": {
+                    "contents": [
+                        "austral_http:",
+                        "    resource: '@AustralHttpBundle/config/routes.yaml'",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "579253f45f5b01d9921381c0b8208b2a269429cb"
+        }
+    }
+}

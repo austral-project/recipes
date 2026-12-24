@@ -9,22 +9,34 @@
                 },
                 "copy-from-recipe": {
                     "config/": "%CONFIG_DIR%/"
-                }
+                },
+                "env": {
+                    "#1": "Environment of this site. Only the production is \"prod\": with it, the search engines can index the site. Another value (preprod, local...) in the .env.local of the other sites",
+                    "AUSTRAL_HTTP_ENV": "prod"
+                },
+                "post-install-output": [
+                    "  * <comment>AUSTRAL_HTTP_ENV</> is <comment>prod</>: the search engines can index this site. Set another value",
+                    "    (<comment>preprod</>, <comment>local</>...) in the <comment>.env.local</> of every site that is not the production.",
+                    "",
+                    "  * Read the documentation at <comment>https://github.com/austral-project/http-bundle</>"
+                ]
             },
             "files": {
                 "config/packages/austral_http.yaml": {
                     "contents": [
                         "austral_http:",
-                        "    protocol:           https       # default: https",
-                        "    default_language:   en          # default: en",
+                        "    # Language of the pages without language: framework.default_locale when not set",
+                        "    # default_language: en",
                         "    languages:          [ en ]",
                         "    env:",
-                        "        current:        prod        # default: prod",
-                        "        list:           [ prod ]",
-                        "    compression_gzip:",
-                        "        default:        true        # gzip / deflate compression of the responses",
-                        "        # admin:        true        # read by admin-bundle for the administration requests",
-                        "        # website:      true        # read by website-bundle for the website requests",
+                        "        # Environment of this site: with \"prod\", robots.txt (seo-bundle) lets the search engines index it.",
+                        "        # Set AUSTRAL_HTTP_ENV to another value on every other site (preprod, local...).",
+                        "        current:        '%env(AUSTRAL_HTTP_ENV)%'",
+                        "        list:           [ prod ]    # environments proposed for a domain (domain-bundle)",
+                        "    compression_gzip:               # pages of the administration and of the website",
+                        "        default:        true",
+                        "        # admin:        true        # pages of the administration, default when not set",
+                        "        # website:      true        # pages of the website, default when not set",
                         "",
                         "    # Content Security Policy by context: default applies to every request; admin and website are set by",
                         "    # admin-bundle and website-bundle and take from default every value that they do not set.",
@@ -63,7 +75,7 @@
                     "executable": false
                 }
             },
-            "ref": "1aa14144d015ab9b75accc5b643171089563d255"
+            "ref": "579253f45f5b01d9921381c0b8208b2a269429cb"
         }
     }
 }
