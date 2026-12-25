@@ -5,7 +5,7 @@
   * The actions of the users of the admin are recorded from now on, with the values before and after:
     tell the users of the admin, these entries are personal data.
 
-  * Give the roles of the module (<comment>ROLE_ACTIVITY</>, <comment>ROLE_ACTIVITY_SHOW</>, <comment>ROLE_ACTIVITY_DOWNLOAD</>) only to the users
+  * Give the roles of the module (<comment>ROLE_LOG_ACTIVITY</>, <comment>ROLE_LOG_ACTIVITY_SHOW</>, <comment>ROLE_LOG_ACTIVITY_DOWNLOAD</>) only to the users
     who may see the actions of everybody:
     <comment>php bin/console austral:admin:roles</>
 
