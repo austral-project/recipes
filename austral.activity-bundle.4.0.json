@@ -1,0 +1,111 @@
+{
+    "manifests": {
+        "austral/activity-bundle": {
+            "manifest": {
+                "bundles": {
+                    "Austral\\ActivityBundle\\AustralActivityBundle": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/",
+                    "src/": "%SRC_DIR%/"
+                },
+                "post-install-output": [
+                    "  * Create the table of the activity log:",
+                    "    1. <comment>php bin/console doctrine:migrations:diff</>",
+                    "    2. <comment>php bin/console doctrine:migrations:migrate</>",
+                    "",
+                    "  * The actions of the users of the admin are recorded from now on, with the values before and after:",
+                    "    tell the users of the admin, these entries are personal data.",
+                    "",
+                    "  * Give the roles of the module (<comment>ROLE_ACTIVITY</>, <comment>ROLE_ACTIVITY_SHOW</>, <comment>ROLE_ACTIVITY_DOWNLOAD</>) only to the users",
+                    "    who may see the actions of everybody:",
+                    "    <comment>php bin/console austral:admin:roles</>",
+                    "",
+                    "  * Purge the old entries every day (cron or Symfony Scheduler):",
+                    "    <comment>php bin/console austral:activity:purge</>",
+                    "",
+                    "  * Read the documentation at <comment>https://github.com/austral-project/activity-bundle</>"
+                ]
+            },
+            "files": {
+                "config/packages/austral_activity.yaml": {
+                    "contents": [
+                        "austral_activity:",
+                        "    # The actions of the users of the admin are recorded in the database; false: nothing is recorded, the entries",
+                        "    # already there can still be read.",
+                        "    enabled: true",
+                        "",
+                        "    # Actions recorded, all by default",
+                        "    # actions: [ create, update, delete, trash, restore, purge, duplicate, change, sort, batch, login, logout ]",
+                        "",
+                        "    # Values before and after. The values of the fields whose name contains password, token, secret, code, key...",
+                        "    # are never recorded (***); add the words of the other fields to protect.",
+                        "    changes:",
+                        "        enabled:        true",
+                        "        # ignored_fields: [ phone, address ]",
+                        "        max_length:     500",
+                        "",
+                        "    # Modules of the admin not recorded (paths), with their children",
+                        "    # modules:",
+                        "    #     exclude: [ log ]",
+                        "",
+                        "    # austral:activity:purge (to run every day) deletes the entries older than X days. 0: no purge",
+                        "    purge:",
+                        "        after_days: 365",
+                        "",
+                        "    # Class of the application (src/Entity/Austral/ActivityBundle): this is the default",
+                        "    # entities:",
+                        "    #     activity: App\\Entity\\Austral\\ActivityBundle\\Activity",
+                        "",
+                        "when@test:",
+                        "    austral_activity:",
+                        "        enabled: false",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "src/Entity/Austral/ActivityBundle/Activity.php": {
+                    "contents": [
+                        "<?php",
+                        "",
+                        "/*",
+                        " * This file is part of the Austral Activity Bundle package.",
+                        " *",
+                        " * (c) Austral <support@austral.dev>",
+                        " *",
+                        " * For the full copyright and license information, please view the LICENSE",
+                        " * file that was distributed with this source code.",
+                        " */",
+                        "",
+                        "declare(strict_types=1);",
+                        "",
+                        "namespace App\\Entity\\Austral\\ActivityBundle;",
+                        "",
+                        "use Austral\\ActivityBundle\\Entity\\Activity as BaseActivity;",
+                        "use Austral\\ActivityBundle\\Repository\\ActivityRepository;",
+                        "use Doctrine\\ORM\\Mapping as ORM;",
+                        "",
+                        "/**",
+                        " * Austral Activity Entity.",
+                        " *",
+                        " * @author Matthieu Beurel <matthieu@austral.dev>",
+                        " */",
+                        "#[ORM\\Table(name: 'austral_activity')]",
+                        "#[ORM\\Index(name: 'austral_activity_created_at', columns: ['created_at'])]",
+                        "#[ORM\\Index(name: 'austral_activity_object', columns: ['object_class', 'object_id'])]",
+                        "#[ORM\\Index(name: 'austral_activity_user', columns: ['user_id'])]",
+                        "#[ORM\\Entity(repositoryClass: ActivityRepository::class)]",
+                        "class Activity extends BaseActivity",
+                        "{",
+                        "}",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "af29c44116d239686f2884defaf1e0979799c3f8"
+        }
+    }
+}

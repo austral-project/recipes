@@ -1,6 +1,9 @@
 {
     "aliases": [],
     "recipes": {
+        "austral/activity-bundle": [
+            "4.0"
+        ],
         "austral/admin-bundle": [
             "4.0"
         ],
@@ -44,6 +47,9 @@
             "4.0"
         ],
         "austral/seo-bundle": [
+            "4.0"
+        ],
+        "austral/trash-bundle": [
             "4.0"
         ],
         "austral/website-bundle": [
