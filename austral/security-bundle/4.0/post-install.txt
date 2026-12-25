@@ -12,6 +12,10 @@
     The columns <comment>two_factor_*</> of the users are needed even without the two-factor authentication: an
     application that updates the bundle runs these two commands too.
 
+    The tables <comment>austral_security_object_right*</> are needed only by the object rights of the admin
+    (<comment>austral_admin.object_rights</>, or <comment>objectRights</> on a module): without them, the entity
+    <comment>ObjectRight</> can be deleted.
+
   * Create a root user:
     <comment>php bin/console austral:security:user --email=you@example.com --root --create</>
 

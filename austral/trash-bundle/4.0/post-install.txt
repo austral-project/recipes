@@ -1,0 +1,19 @@
+  * Create the table of the trash <options=bold>before</> any other request:
+    1. <comment>php bin/console doctrine:migrations:diff</>
+    2. <comment>php bin/console doctrine:migrations:migrate</>
+
+  * <options=bold>Deployment</>: the filter of the trash reads the table <comment>austral_trash_item</> in every query on the
+    entities implementing <comment>TrashableInterface</> (the site too). Without this table these queries fail: run the
+    migration before the new code is online. The other entities do not change.
+
+  * Implement <comment>Austral\Contracts\Trash\TrashableInterface</> in the entities whose deletion goes to the trash
+    (no method, no column). Without any, nothing changes.
+
+  * Give the roles <comment>ROLE_TRASH</>, <comment>ROLE_TRASH_RESTORE</>, <comment>ROLE_TRASH_DELETE</> and
+    <comment>ROLE_TRASH_TRUNCATE</> to the groups that use the trash:
+    <comment>php bin/console austral:admin:roles</>
+
+  * Delete permanently the old objects of the trash every day (cron or Symfony Scheduler):
+    <comment>php bin/console austral:trash:purge</>
+
+  * Read the documentation at <comment>https://github.com/austral-project/trash-bundle</>

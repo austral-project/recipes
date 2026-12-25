@@ -1,0 +1,15 @@
+  * Create the table of the activity log:
+    1. <comment>php bin/console doctrine:migrations:diff</>
+    2. <comment>php bin/console doctrine:migrations:migrate</>
+
+  * The actions of the users of the admin are recorded from now on, with the values before and after:
+    tell the users of the admin, these entries are personal data.
+
+  * Give the roles of the module (<comment>ROLE_ACTIVITY</>, <comment>ROLE_ACTIVITY_SHOW</>, <comment>ROLE_ACTIVITY_DOWNLOAD</>) only to the users
+    who may see the actions of everybody:
+    <comment>php bin/console austral:admin:roles</>
+
+  * Purge the old entries every day (cron or Symfony Scheduler):
+    <comment>php bin/console austral:activity:purge</>
+
+  * Read the documentation at <comment>https://github.com/austral-project/activity-bundle</>

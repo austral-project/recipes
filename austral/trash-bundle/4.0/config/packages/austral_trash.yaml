@@ -1,0 +1,18 @@
+austral_trash:
+    # The deletions of the admin go to the trash, for the entities implementing Austral\Contracts\Trash\TrashableInterface.
+    # false: they are permanent again; the objects already in the trash stay hidden until they are restored or purged.
+    enabled: true
+
+    # Modules of the admin with the trash, by path (their children too)
+    # modules:
+    #     include: [ website/pages ]    # empty: every module whose entity implements TrashableInterface
+    #     exclude: [ blog/tags ]
+
+    # austral:trash:purge (to run every day) deletes permanently the objects in the trash for more than X days.
+    # 0: no purge
+    purge:
+        after_days: 30
+
+    # Class of the application (src/Entity/Austral/TrashBundle): this is the default. The name of its table is fixed.
+    # entities:
+    #     item: App\Entity\Austral\TrashBundle\TrashItem

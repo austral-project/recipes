@@ -36,12 +36,14 @@ recipe.
 | `austral/cache-bundle` | `config/packages/austral_cache.yaml` |
 | `austral/email-bundle` | `config/packages/austral_email.yaml`, the entities `EmailTemplate`, `EmailTemplateTranslate`, `EmailHistory` |
 | `austral/log-bundle` | `config/packages/austral_log.yaml`, the entities `ErrorLog`, `ErrorOccurrence` |
+| `austral/trash-bundle` | `config/packages/austral_trash.yaml`, the entity `TrashItem` |
+| `austral/activity-bundle` | `config/packages/austral_activity.yaml`, the entity `Activity` |
 | `austral/domain-bundle` | `config/packages/austral_domain.yaml`, the entity `Domain` |
 | `austral/seo-bundle` | `config/packages/austral_seo.yaml`, `config/routes/austral_seo.yaml` (sitemaps, robots.txt, password form of the protected URLs), the entities `UrlParameter`, `Redirection`, `PasswordList`, `Password` |
 | `austral/content-block-bundle` | `config/packages/austral_content_block.yaml` (channels, breakpoints, style axes, cache), the entities `Component`, `ComponentValue`, `EditorComponent`, `EditorComponentType`, `Library`, `LibraryTranslate`, `Navigation`, `NavigationTranslate` |
 | `austral/graphic-items-bundle` | `config/packages/austral_graphic_items.yaml` (libraries of pictos of the project), `config/routes/austral_graphic_items.yaml`, the entities `Item`, `ItemCategory` |
 | `austral/elastic-search-bundle` | `config/packages/austral_elastic_search.yaml`, `ELASTICSEARCH_URL` in `.env` |
-| `austral/security-bundle` | `config/packages/austral_security.yaml`, the entities `User`, `Role`, `Group` |
+| `austral/security-bundle` | `config/packages/austral_security.yaml`, the entities `User`, `Role`, `Group`, `ObjectRight` (optional: rights by object of the admin) |
 | `austral/notify-bundle` | `config/packages/austral_notify.yaml`, `config/routes/austral_notify.yaml`, `AUSTRAL_NOTIFY_DEPLOYMENT_KEY` |
 
 The firewalls stay in `config/packages/security.yaml`: Symfony refuses new firewalls in a second file, so

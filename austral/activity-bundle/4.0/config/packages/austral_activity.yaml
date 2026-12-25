@@ -1,0 +1,30 @@
+austral_activity:
+    # The actions of the users of the admin are recorded in the database; false: nothing is recorded, the entries
+    # already there can still be read.
+    enabled: true
+
+    # Actions recorded, all by default
+    # actions: [ create, update, delete, trash, restore, purge, duplicate, change, sort, batch, login, logout ]
+
+    # Values before and after. The values of the fields whose name contains password, token, secret, code, key...
+    # are never recorded (***); add the words of the other fields to protect.
+    changes:
+        enabled:        true
+        # ignored_fields: [ phone, address ]
+        max_length:     500
+
+    # Modules of the admin not recorded (paths), with their children
+    # modules:
+    #     exclude: [ log ]
+
+    # austral:activity:purge (to run every day) deletes the entries older than X days. 0: no purge
+    purge:
+        after_days: 365
+
+    # Class of the application (src/Entity/Austral/ActivityBundle): this is the default
+    # entities:
+    #     activity: App\Entity\Austral\ActivityBundle\Activity
+
+when@test:
+    austral_activity:
+        enabled: false
