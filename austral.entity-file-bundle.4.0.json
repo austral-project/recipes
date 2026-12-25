@@ -11,6 +11,8 @@
                     "config/": "%CONFIG_DIR%/"
                 },
                 "gitignore": [
+                    "/public/uploads/",
+                    "/public/thumbnail/",
                     "/storage/"
                 ],
                 "post-install-output": [
@@ -104,7 +106,7 @@
                     "executable": false
                 }
             },
-            "ref": "59b39fb5ed2733931b5148c8440a1da32f70edc8"
+            "ref": "c74d0e8cb5ef0c6e7f2992ac311e7fe9c720cf39"
         }
     }
 }

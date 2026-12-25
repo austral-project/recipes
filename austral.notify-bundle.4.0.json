@@ -30,6 +30,8 @@
                     "  * To send the notifications with a worker (symfony/messenger), in <comment>config/packages/messenger.yaml</>",
                     "    uncomment the transport <comment>async</> and add to <comment>routing</>:",
                     "    <comment>'Austral\\NotifyBundle\\Message\\PushMessage': async</>",
+                    "    and, with austral/email-bundle, to try again the emails of a notification when the mail server fails:",
+                    "    <comment>'Austral\\EmailBundle\\Message\\EmailSenderMessage': async</>",
                     "    then keep running <comment>php bin/console messenger:consume async</>. The worker is seen by its heartbeat: when",
                     "    it runs in another container than the web server, share the pool <comment>austral_tools.status.cache_pool</>",
                     "    (e.g. a pool <comment>cache.adapter.doctrine_dbal</> or Redis).",
@@ -99,7 +101,7 @@
                     "executable": false
                 }
             },
-            "ref": "3883a6784ff287497c5dca0859e76e4ed5694d03"
+            "ref": "10bf93399502c76e7bb8dbb695c512922f5434cc"
         }
     }
 }
