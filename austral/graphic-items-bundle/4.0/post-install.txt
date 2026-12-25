@@ -7,13 +7,21 @@
     (<comment>austral-picto-cog</> becomes <comment>austral-picto/cog</>): run the SQL queries of
     <comment>vendor/austral/graphic-items-bundle/UPGRADE-4.0.md</>.
 
-  * With admin-bundle: rebuild the scripts of the admin (the picker of the pictos is added to the entry
-    <comment>austral-admin</>), then create the roles of the new modules:
+  * The selector of the pictos loads <comment>/graphic-items/libraries/</>, outside of the path of the admin: without a
+    firewall that shares the session of the admin, it is refused (403) and only the pictos of Austral are shown. Add to
+    <comment>config/packages/security.yaml</> (already there in a project of <comment>austral/skeleton</>), next to the
+    firewall <comment>austral_admin</>:
 
-    <comment>npm run build</>
-    <comment>php bin/console austral:admin:roles</>
+    <fg=green>austral_graphic_items:
+        pattern: ^/graphic-items/libraries/
+        context: austral_admin
+        lazy: true
+        provider: austral_security_user</>
 
-    Give <comment>ROLE_GRAPHIC_ITEMS_PICKER</> to the groups that edit a field with a picto: without it, the button
-    to choose a picto is disabled.
+    <comment>context</> is the name of the firewall of the admin, or its <comment>context</> when it has one. Nothing is
+    public: these lists need <comment>ROLE_ADMIN_ACCESS</>.
+
+  * Create the roles of the new modules of the admin: <comment>php bin/console austral:admin:roles</>
+    The bundle has no script: there is nothing to build.
 
   * Read the documentation at <comment>https://github.com/austral-project/graphic-items-bundle</>

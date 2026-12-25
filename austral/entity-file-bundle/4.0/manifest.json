@@ -6,6 +6,8 @@
         "config/": "%CONFIG_DIR%/"
     },
     "gitignore": [
+        "/public/uploads/",
+        "/public/thumbnail/",
         "/storage/"
     ]
 }
