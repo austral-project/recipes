@@ -10,7 +10,8 @@
     2. <comment>php bin/console doctrine:migrations:migrate</>
 
     The columns <comment>two_factor_*</> of the users are needed even without the two-factor authentication: an
-    application that updates the bundle runs these two commands too.
+    application that updates the bundle runs these two commands too, <options=bold>before</> its new code is online: the user of
+    the session reads the groups and their parents (<comment>austral_security_group_parent</>).
 
     The tables <comment>austral_security_object_right*</> are needed only by the object rights of the admin
     (<comment>austral_admin.object_rights</>, or <comment>objectRights</> on a module): without them, the entity

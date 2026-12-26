@@ -6,7 +6,8 @@
     tell the users of the admin, these entries are personal data.
 
   * Give the roles of the module (<comment>ROLE_LOG_ACTIVITY</>, <comment>ROLE_LOG_ACTIVITY_SHOW</>, <comment>ROLE_LOG_ACTIVITY_DOWNLOAD</>) only to the users
-    who may see the actions of everybody:
+    who may see the actions of everybody, and <comment>ROLE_LOG_ACTIVITY_DELETE</> and <comment>ROLE_LOG_ACTIVITY_TRUNCATE</> only to those
+    who may erase them:
     <comment>php bin/console austral:admin:roles</>
 
   * Purge the old entries every day (cron or Symfony Scheduler):
