@@ -92,6 +92,17 @@
                         "    #     x_accel_redirect:",
                         "    #         enabled:    false                 # true in production behind nginx",
                         "    #         prefix:     /protected-uploads    # internal nginx location whose alias is the private folder",
+                        "",
+                        "    # Pictures above this number of pixels (width x height, read from the header) are never decoded: an upload or an",
+                        "    # import is refused and no thumbnail is generated (GD does not respect memory_limit)",
+                        "    # max_pixels:     40000000",
+                        "",
+                        "    # Import of a picture from a public HTTPS address (austral.entity_file.remote_file_importer): JPEG, PNG, WebP",
+                        "    # or GIF read from the content, private networks refused, always a direct connection (never through a proxy). The",
+                        "    # sizeMax of a field can lower max_size.",
+                        "    # remote_import:",
+                        "    #     max_size:       '10M'                 # at most 50M",
+                        "    #     timeout:        10                    # seconds, at most 60; the whole download is bounded to 3 times it",
                         ""
                     ],
                     "executable": false
@@ -106,7 +117,7 @@
                     "executable": false
                 }
             },
-            "ref": "c74d0e8cb5ef0c6e7f2992ac311e7fe9c720cf39"
+            "ref": "d11e5d0ffdc632e8a2387b4b1f4dbc108f375cd6"
         }
     }
 }
