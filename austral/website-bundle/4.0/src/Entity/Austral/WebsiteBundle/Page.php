@@ -14,12 +14,15 @@ declare(strict_types=1);
 namespace App\Entity\Austral\WebsiteBundle;
 
 use Austral\ContentBlockBundle\Attribute\ContentBlockTarget;
+use Austral\Contracts\Trash\TrashableInterface;
 use Austral\WebsiteBundle\Entity\Page as BasePage;
 use Austral\WebsiteBundle\Repository\PageRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
  * Austral Page Entity.
+ *
+ * TrashableInterface: deleted in the admin, it goes to the trash when trash-bundle is installed; it changes nothing without it.
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
  *
@@ -29,7 +32,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: PageRepository::class)]
 #[ORM\HasLifecycleCallbacks]
 #[ContentBlockTarget(label: 'pages.names.pagesManage.singular', object: true, link: true, orderBy: 'position')]
-class Page extends BasePage
+class Page extends BasePage implements TrashableInterface
 {
   /**
    * {@inheritDoc}

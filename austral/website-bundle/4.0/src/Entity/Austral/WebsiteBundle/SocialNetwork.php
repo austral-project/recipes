@@ -13,12 +13,15 @@ declare(strict_types=1);
 
 namespace App\Entity\Austral\WebsiteBundle;
 
+use Austral\Contracts\Trash\TrashableInterface;
 use Austral\WebsiteBundle\Entity\SocialNetwork as BaseSocialNetwork;
 use Austral\WebsiteBundle\Repository\SocialNetworkRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
  * Austral SocialNetwork Entity.
+ *
+ * TrashableInterface: deleted in the admin, it goes to the trash when trash-bundle is installed; it changes nothing without it.
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
  *
@@ -27,7 +30,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Table(name: 'austral_social_network')]
 #[ORM\Entity(repositoryClass: SocialNetworkRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-class SocialNetwork extends BaseSocialNetwork
+class SocialNetwork extends BaseSocialNetwork implements TrashableInterface
 {
   /**
    * {@inheritDoc}
