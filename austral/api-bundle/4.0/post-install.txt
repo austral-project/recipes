@@ -1,0 +1,24 @@
+  * Create the table of the preview tokens:
+    1. <comment>php bin/console doctrine:migrations:diff</>
+    2. <comment>php bin/console doctrine:migrations:migrate</>
+
+  * The API answers on <comment>https://your-site/api/v1</> (option <comment>austral_api.path</>), its description on
+    <comment>/api/v1/openapi.json</>. It is public and read only: no firewall to add.
+
+  * A front-end that calls the API from a browser: add its origin to <comment>austral_api.cors.origins</> of
+    <comment>config/packages/austral_api.yaml</>.
+
+  * Preview of the drafts: create a token, in the module "API tokens" of the admin or with
+    <comment>php bin/console austral:api:token:create "Preview of the website"</> (shown once); the front-end sends it
+    in the header "Authorization: Bearer <token>", from its server only.
+
+  * Webhook (revalidation of the front-end): install <comment>symfony/http-client</>, then set the URL and the key of
+    each site in the form of its domain in the admin (group "API"), or <comment>AUSTRAL_API_WEBHOOK_URL</> and
+    <comment>AUSTRAL_API_WEBHOOK_SECRET</> in <comment>.env.local</>. With Messenger, route
+    <comment>Austral\ApiBundle\Webhook\Message\WebhookMessage</> to an asynchronous transport: the calls that fail are
+    retried.
+
+  * The blocks of the pages (content-block-bundle): give the channel <comment>api</> to the components the front-end
+    displays (an entry for the channel in their templates).
+
+  * Read the documentation at <comment>https://github.com/austral-project/api-bundle</>

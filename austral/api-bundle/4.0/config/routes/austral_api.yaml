@@ -1,0 +1,5 @@
+# The API: %austral_api.path%/v1 (/api/v1 by default), public and read only (no firewall); the content not published
+# yet is given with a preview token only (header Authorization: Bearer <token>).
+austral_api:
+    resource: '@AustralApiBundle/config/routes.yaml'
+    prefix: '%austral_api.path%/v1'
