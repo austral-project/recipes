@@ -5,6 +5,7 @@ austral_security:
     #     role:   App\Entity\Austral\SecurityBundle\Role
     #     group:  App\Entity\Austral\SecurityBundle\Group
     #     object_right: App\Entity\Austral\SecurityBundle\ObjectRight    # needed only by the object rights of the admin
+    #     passkey: App\Entity\Austral\SecurityBundle\Passkey             # needed only by the passkeys
 
     password_reset:
         lifetime:           3600    # seconds a reset link is valid (60 minimum)
@@ -18,6 +19,14 @@ austral_security:
         encryption_key:     '%env(default::AUSTRAL_TWO_FACTOR_KEY)%'
         # methods:          [ totp, email ] # an authenticator application or a code by email, one by user
         # required_roles:   [ ROLE_ADMIN_ACCESS ] # these users must enable it (role hierarchy included)
+                                            # or log in with a passkey
+
+    # Login with a passkey instead of the password, without two-factor code: "passkey" in the firewall of security.yaml
+    # (README). A passkey works on its host only; HTTPS is needed, except on localhost
+    # passkey:
+    #     relying_party_name:   Austral             # name of the site shown by the browser
+    #     relying_party_id:     example.com         # shares the passkeys between the subdomains: framework.trusted_hosts
+    #                                               # is then required, with the exact hosts of the application
 
     # The login link is enabled by "login_link" in the firewall of security.yaml (and, for the admin, by
     # austral_admin.security.login_link)

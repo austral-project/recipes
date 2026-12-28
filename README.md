@@ -43,7 +43,7 @@ recipe.
 | `austral/content-block-bundle` | `config/packages/austral_content_block.yaml` (channels, breakpoints, style axes, cache), the entities `Component`, `ComponentValue`, `EditorComponent`, `EditorComponentType`, `Library`, `LibraryTranslate`, `Navigation`, `NavigationTranslate` |
 | `austral/graphic-items-bundle` | `config/packages/austral_graphic_items.yaml` (libraries of pictos of the project), `config/routes/austral_graphic_items.yaml`, the entities `Item`, `ItemCategory` |
 | `austral/elastic-search-bundle` | `config/packages/austral_elastic_search.yaml`, `ELASTICSEARCH_URL` in `.env` |
-| `austral/security-bundle` | `config/packages/austral_security.yaml`, the entities `User`, `Role`, `Group`, `ObjectRight` (optional: rights by object of the admin) |
+| `austral/security-bundle` | `config/packages/austral_security.yaml`, the entities `User`, `Role`, `Group`, `ObjectRight` (optional: rights by object of the admin), `Passkey` (optional: login with a passkey) |
 | `austral/notify-bundle` | `config/packages/austral_notify.yaml`, `config/routes/austral_notify.yaml`, `AUSTRAL_NOTIFY_DEPLOYMENT_KEY` |
 
 The firewalls stay in `config/packages/security.yaml`: Symfony refuses new firewalls in a second file, so

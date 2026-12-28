@@ -17,6 +17,12 @@
     (<comment>austral_admin.object_rights</>, or <comment>objectRights</> on a module): without them, the entity
     <comment>ObjectRight</> can be deleted.
 
+    The table <comment>austral_security_passkey</> is needed as soon as the entity <comment>Passkey</> exists. Without the
+    login with a passkey, this entity can be deleted.
+
+  * Login with a passkey (optional): <comment>passkey</> in the firewall, and <comment>trustedTokenVersion</> in the
+    <comment>signature_properties</> of its <comment>remember_me</>. See the README, section "Passkeys".
+
   * Create a root user:
     <comment>php bin/console austral:security:user --email=you@example.com --root --create</>
 
