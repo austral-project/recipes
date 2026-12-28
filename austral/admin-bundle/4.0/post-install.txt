@@ -59,6 +59,22 @@
     trusted devices need <comment>APP_SECRET</>. A firewall that shares the context of the admin needs
     <comment>two_factor</> too.
 
+  * Login with a passkey (optional): create the table <comment>austral_security_passkey</> (entity
+    <comment>Passkey</> of the recipe of austral/security-bundle), set <comment>austral_admin.security.passkey: true</>, then in
+    <comment>security.yaml</>:
+
+    <fg=green>firewalls:
+        austral_admin:
+            passkey:
+                login_path:             austral_admin_security_login
+                check_path:             austral_admin_security_passkey_check
+                default_target_path:    austral_admin_index</>
+
+    With <comment>remember_me</>, add <comment>trustedTokenVersion</> to its <comment>signature_properties</>. HTTPS is
+    needed, except on localhost. Set <comment>framework.trusted_hosts</>: a passkey works on the host where it was added.
+    The roles of <comment>austral_security.two_factor.required_roles</> choose a passkey or a two-factor method after their
+    login: they need <comment>austral_admin.security.two_factor: true</> too, the application does not compile without it.
+
   * Delete <comment>config/routes/scheb_2fa.yaml</> if the recipe of scheb/2fa-bundle created it: the pages of the
     two-factor authentication are those of the admin.
 
