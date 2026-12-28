@@ -37,6 +37,22 @@
                     "        add_header Content-Security-Policy \"default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox\" always;",
                     "    }</>",
                     "",
+                    "  * The public files of <comment>public/uploads/</> are sent by the web server, not by Austral: send them with",
+                    "    <comment>X-Content-Type-Options: nosniff</> and a restrictive <comment>Content-Security-Policy</>, every file",
+                    "    that is not a picture as an attachment, and never run PHP there (nginx and Apache examples in the README,",
+                    "    \"Serving the uploaded files\"):",
+                    "",
+                    "    <fg=green>location ^~ /uploads/ {",
+                    "        add_header X-Content-Type-Options nosniff always;",
+                    "        add_header Content-Security-Policy \"default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox\" always;",
+                    "        location ~* \\.(php[0-9]?|phtml|phar|phps)$ { deny all; }",
+                    "        location ~* \\.(?!(jpe?g|png|gif|webp)$)[^./]+$ {",
+                    "            add_header X-Content-Type-Options nosniff always;",
+                    "            add_header Content-Security-Policy \"default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox\" always;",
+                    "            add_header Content-Disposition attachment always;",
+                    "        }",
+                    "    }</>",
+                    "",
                     "  * After changing the visibility of a field, move its files:",
                     "    <comment>php bin/console austral:entity-file:visibility --dry-run</>",
                     "    <comment>php bin/console austral:entity-file:visibility</>",
@@ -117,7 +133,7 @@
                     "executable": false
                 }
             },
-            "ref": "d11e5d0ffdc632e8a2387b4b1f4dbc108f375cd6"
+            "ref": "029424ff0d7f0b672beab917188981b81476c352"
         }
     }
 }
