@@ -21,7 +21,8 @@
                     "    migration before the new code is online. The other entities do not change.",
                     "",
                     "  * Implement <comment>Austral\\Contracts\\Trash\\TrashableInterface</> in the entities whose deletion goes to the trash",
-                    "    (no method, no column). Without any, nothing changes.",
+                    "    (no method, no column). The pages and the social networks created by the recipe of website-bundle already implement it:",
+                    "    their deletions go to the trash now. In an older project, add it to your <comment>Page</> and <comment>SocialNetwork</>.",
                     "",
                     "  * Give the roles <comment>ROLE_TRASH</>, <comment>ROLE_TRASH_RESTORE</>, <comment>ROLE_TRASH_DELETE</> and",
                     "    <comment>ROLE_TRASH_TRUNCATE</> to the groups that use the trash:",
@@ -98,7 +99,7 @@
                     "executable": false
                 }
             },
-            "ref": "8978d14cb8647df5c43c49ec11f2ca1249969458"
+            "ref": "55a3689b24fdd4e1a48aa5deb8e81b0ad8d3d828"
         }
     }
 }
