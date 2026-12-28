@@ -7,6 +7,9 @@
         "austral/admin-bundle": [
             "4.0"
         ],
+        "austral/api-bundle": [
+            "4.0"
+        ],
         "austral/cache-bundle": [
             "4.0"
         ],

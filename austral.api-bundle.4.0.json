@@ -1,0 +1,135 @@
+{
+    "manifests": {
+        "austral/api-bundle": {
+            "manifest": {
+                "bundles": {
+                    "Austral\\ApiBundle\\AustralApiBundle": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/",
+                    "src/": "%SRC_DIR%/"
+                },
+                "env": {
+                    "AUSTRAL_API_WEBHOOK_URL": "",
+                    "AUSTRAL_API_WEBHOOK_SECRET": ""
+                },
+                "post-install-output": [
+                    "  * Create the table of the preview tokens:",
+                    "    1. <comment>php bin/console doctrine:migrations:diff</>",
+                    "    2. <comment>php bin/console doctrine:migrations:migrate</>",
+                    "",
+                    "  * The API answers on <comment>https://your-site/api/v1</> (option <comment>austral_api.path</>), its description on",
+                    "    <comment>/api/v1/openapi.json</>. It is public and read only: no firewall to add.",
+                    "",
+                    "  * A front-end that calls the API from a browser: add its origin to <comment>austral_api.cors.origins</> of",
+                    "    <comment>config/packages/austral_api.yaml</>.",
+                    "",
+                    "  * Preview of the drafts: create a token, in the module \"API tokens\" of the admin or with",
+                    "    <comment>php bin/console austral:api:token:create \"Preview of the website\"</> (shown once); the front-end sends it",
+                    "    in the header \"Authorization: Bearer <token>\", from its server only.",
+                    "",
+                    "  * Webhook (revalidation of the front-end): install <comment>symfony/http-client</>, then set the URL and the key of",
+                    "    each site in the form of its domain in the admin (group \"API\"), or <comment>AUSTRAL_API_WEBHOOK_URL</> and",
+                    "    <comment>AUSTRAL_API_WEBHOOK_SECRET</> in <comment>.env.local</>. With Messenger, route",
+                    "    <comment>Austral\\ApiBundle\\Webhook\\Message\\WebhookMessage</> to an asynchronous transport: the calls that fail are",
+                    "    retried.",
+                    "",
+                    "  * The blocks of the pages (content-block-bundle): give the channel <comment>api</> to the components the front-end",
+                    "    displays (an entry for the channel in their templates).",
+                    "",
+                    "  * Read the documentation at <comment>https://github.com/austral-project/api-bundle</>"
+                ]
+            },
+            "files": {
+                "config/packages/austral_api.yaml": {
+                    "contents": [
+                        "austral_api:",
+                        "    # Path of the API: the routes are under <path>/v1 (https://your-site/api/v1/pages), also the parameter",
+                        "    # %austral_api.path% of config/routes/austral_api.yaml. Starts with \"/\", no \"/\" at the end.",
+                        "    # path:                         /api",
+                        "",
+                        "    # Origins allowed to call the API from a browser (the front-end built with Next.js or Nuxt): scheme, host and",
+                        "    # port, exactly. None by default: no CORS (a front-end that calls the API from its server needs none).",
+                        "    cors:",
+                        "        origins:                    []",
+                        "    #       - 'https://www.austral.test'",
+                        "    #       - 'http://localhost:3000'",
+                        "",
+                        "    # Cache of the public responses (the responses with a preview token are never stored)",
+                        "    # cache:",
+                        "    #     max_age:                  0           # seconds in the browsers",
+                        "    #     shared_max_age:           300         # seconds in the shared caches (CDN, reverse proxy)",
+                        "",
+                        "    # Webhook called when a content is created, changed or deleted, when no domain has its own webhook (with",
+                        "    # domain-bundle, each site sets it in the form of its domain in the admin). The calls are signed with the key",
+                        "    # (header X-Austral-Signature: sha256=<HMAC of the body>). Needs symfony/http-client.",
+                        "    webhook:",
+                        "        url:                        '%env(default::AUSTRAL_API_WEBHOOK_URL)%'",
+                        "        secret:                     '%env(default::AUSTRAL_API_WEBHOOK_SECRET)%'",
+                        "    #   timeout:                    5           # seconds of a call",
+                        "",
+                        "    # Channel of content-block-bundle of the blocks of the API, added in format json: only the components with an",
+                        "    # entry for this channel are given by the API.",
+                        "    # content_block:",
+                        "    #     channel:                  api",
+                        "",
+                        "    # Class of the application (src/Entity/Austral/ApiBundle): this is the default",
+                        "    # entities:",
+                        "    #     token:                    App\\Entity\\Austral\\ApiBundle\\ApiToken",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "config/routes/austral_api.yaml": {
+                    "contents": [
+                        "# The API: %austral_api.path%/v1 (/api/v1 by default), public and read only (no firewall); the content not published",
+                        "# yet is given with a preview token only (header Authorization: Bearer <token>).",
+                        "austral_api:",
+                        "    resource: '@AustralApiBundle/config/routes.yaml'",
+                        "    prefix: '%austral_api.path%/v1'",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "src/Entity/Austral/ApiBundle/ApiToken.php": {
+                    "contents": [
+                        "<?php",
+                        "",
+                        "/*",
+                        " * This file is part of the Austral Api Bundle package.",
+                        " *",
+                        " * (c) Austral <support@austral.dev>",
+                        " *",
+                        " * For the full copyright and license information, please view the LICENSE",
+                        " * file that was distributed with this source code.",
+                        " */",
+                        "",
+                        "declare(strict_types=1);",
+                        "",
+                        "namespace App\\Entity\\Austral\\ApiBundle;",
+                        "",
+                        "use Austral\\ApiBundle\\Entity\\ApiToken as BaseApiToken;",
+                        "use Austral\\ApiBundle\\Repository\\ApiTokenRepository;",
+                        "use Doctrine\\ORM\\Mapping as ORM;",
+                        "",
+                        "/**",
+                        " * Austral Api Token Entity.",
+                        " *",
+                        " * @author Matthieu Beurel <matthieu@austral.dev>",
+                        " */",
+                        "#[ORM\\Table(name: 'austral_api_token')]",
+                        "#[ORM\\Entity(repositoryClass: ApiTokenRepository::class)]",
+                        "class ApiToken extends BaseApiToken",
+                        "{",
+                        "}",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "e8a959a48afc1b57572b1901976459492f7020ed"
+        }
+    }
+}
