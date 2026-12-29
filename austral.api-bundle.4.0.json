@@ -16,19 +16,22 @@
                     "AUSTRAL_API_WEBHOOK_SECRET": ""
                 },
                 "post-install-output": [
-                    "  * Create the table of the preview tokens:",
+                    "  * Create the table of the tokens:",
                     "    1. <comment>php bin/console doctrine:migrations:diff</>",
                     "    2. <comment>php bin/console doctrine:migrations:migrate</>",
                     "",
                     "  * The API answers on <comment>https://your-site/api/v1</> (option <comment>austral_api.path</>), its description on",
-                    "    <comment>/api/v1/openapi.json</>. It is public and read only: no firewall to add.",
+                    "    <comment>/api/v1/openapi.json</>. It is read only and closed by default (<comment>austral_api.access</>): every",
+                    "    request needs a token.",
                     "",
                     "  * A front-end that calls the API from a browser: add its origin to <comment>austral_api.cors.origins</> of",
                     "    <comment>config/packages/austral_api.yaml</>.",
                     "",
-                    "  * Preview of the drafts: create a token, in the module \"API tokens\" of the admin or with",
-                    "    <comment>php bin/console austral:api:token:create \"Preview of the website\"</> (shown once); the front-end sends it",
-                    "    in the header \"Authorization: Bearer <token>\", from its server only.",
+                    "  * Create a token, in the module \"API tokens\" of the admin or with",
+                    "    <comment>php bin/console austral:api:token:create \"Website\"</> (shown once; <comment>--preview</> to read the drafts",
+                    "    too); the front-end sends it in the header \"Authorization: Bearer <token>\", from its server only.",
+                    "",
+                    "  * The module \"Explore the API\" of the admin shows the entries of the API and tries them.",
                     "",
                     "  * Webhook (revalidation of the front-end): install <comment>symfony/http-client</>, then set the URL and the key of",
                     "    each site in the form of its domain in the admin (group \"API\"), or <comment>AUSTRAL_API_WEBHOOK_URL</> and",
@@ -50,6 +53,10 @@
                         "    # %austral_api.path% of config/routes/austral_api.yaml. Starts with \"/\", no \"/\" at the end.",
                         "    # path:                         /api",
                         "",
+                        "    # Access of the API. token: every request needs a token (Authorization: Bearer <token>), the description included;",
+                        "    # public: anyone reads the published content without token, only for a front-end that calls the API from a browser.",
+                        "    access:                         token",
+                        "",
                         "    # Origins allowed to call the API from a browser (the front-end built with Next.js or Nuxt): scheme, host and",
                         "    # port, exactly. None by default: no CORS (a front-end that calls the API from its server needs none).",
                         "    cors:",
@@ -57,7 +64,7 @@
                         "    #       - 'https://www.austral.test'",
                         "    #       - 'http://localhost:3000'",
                         "",
-                        "    # Cache of the public responses (the responses with a preview token are never stored)",
+                        "    # Cache of the public responses (access public; a shared cache never stores a response with a token)",
                         "    # cache:",
                         "    #     max_age:                  0           # seconds in the browsers",
                         "    #     shared_max_age:           300         # seconds in the shared caches (CDN, reverse proxy)",
@@ -84,8 +91,8 @@
                 },
                 "config/routes/austral_api.yaml": {
                     "contents": [
-                        "# The API: %austral_api.path%/v1 (/api/v1 by default), public and read only (no firewall); the content not published",
-                        "# yet is given with a preview token only (header Authorization: Bearer <token>).",
+                        "# The API: %austral_api.path%/v1 (/api/v1 by default), read only, without firewall: a token gives the access (header",
+                        "# Authorization: Bearer <token>), see austral_api.access.",
                         "austral_api:",
                         "    resource: '@AustralApiBundle/config/routes.yaml'",
                         "    prefix: '%austral_api.path%/v1'",
@@ -129,7 +136,7 @@
                     "executable": false
                 }
             },
-            "ref": "e8a959a48afc1b57572b1901976459492f7020ed"
+            "ref": "4f6226e815699c3b4f4d7d48eaaacd11d30e7800"
         }
     }
 }
