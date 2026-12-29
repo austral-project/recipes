@@ -27,6 +27,11 @@ austral_security:
     #     relying_party_name:   Austral             # name of the site shown by the browser
     #     relying_party_id:     example.com         # shares the passkeys between the subdomains: framework.trusted_hosts
     #                                               # is then required, with the exact hosts of the application
+    #     # Login of a computer with the passkey of a phone (QR code): "passkey_phone" in the firewall of security.yaml.
+    #     # Behind a proxy, set framework.trusted_proxies: without it, the two devices are never on the same network
+    #     phone:
+    #         lifetime:         120     # seconds to answer with the phone (60 to 600)
+    #         unlock_network:   true    # the user can accept a phone on another network, false to always refuse it
 
     # The login link is enabled by "login_link" in the firewall of security.yaml (and, for the admin, by
     # austral_admin.security.login_link)

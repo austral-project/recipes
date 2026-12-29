@@ -22,6 +22,7 @@
 
   * Login with a passkey (optional): <comment>passkey</> in the firewall, and <comment>trustedTokenVersion</> in the
     <comment>signature_properties</> of its <comment>remember_me</>. See the README, section "Passkeys".
+    <comment>passkey_phone</> in the firewall logs a computer in with the passkey of a phone (QR code).
 
   * Create a root user:
     <comment>php bin/console austral:security:user --email=you@example.com --root --create</>

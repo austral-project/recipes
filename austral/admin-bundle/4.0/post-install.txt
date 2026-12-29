@@ -75,6 +75,19 @@
     The roles of <comment>austral_security.two_factor.required_roles</> choose a passkey or a two-factor method after their
     login: they need <comment>austral_admin.security.two_factor: true</> too, the application does not compile without it.
 
+  * Login of a computer with the passkey of a phone, by a QR code (optional, with the passkeys): set
+    <comment>austral_admin.security.passkey_phone: true</>, then in <comment>security.yaml</>:
+
+    <fg=green>firewalls:
+        austral_admin:
+            passkey_phone:
+                login_path:             austral_admin_security_login
+                check_path:             austral_admin_security_phone_login_check
+                default_target_path:    austral_admin_index</>
+
+    Behind a proxy, set <comment>framework.trusted_proxies</>: the two devices must be on the same network. With several
+    servers, <comment>cache.app</> must be shared.
+
   * Delete <comment>config/routes/scheb_2fa.yaml</> if the recipe of scheb/2fa-bundle created it: the pages of the
     two-factor authentication are those of the admin.
 
