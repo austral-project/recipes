@@ -1,0 +1,4 @@
+# Challenge of the antispam protection of the forms (/_austral/form/antispam/challenge), for the levels medium and high.
+# It must stay public in the access_control of the application
+austral_form:
+    resource: '@AustralFormBundle/config/routes.yaml'

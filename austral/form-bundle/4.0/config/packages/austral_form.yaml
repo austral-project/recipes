@@ -1,0 +1,34 @@
+austral_form:
+    # Antispam protection, without external service. No form is protected by default: a form asks for it with its option
+    # "antispam" (true, low, medium, high or an array of settings) or with FormMapper::setAntispam().
+    #   low:    honeypot, minimum delay and limit of submissions, without JavaScript
+    #   medium: low + proof of work in the browser
+    #   high:   medium with a longer proof of work
+    # medium and high need config/routes/austral_form.yaml and the script "@austral/form/antispam"
+    antispam:
+        enabled:            true            # false: no form is protected, whatever its option
+        default_level:      medium          # level of the option true
+        # secret:             ~             # signs the tokens and the challenges; null: the secret of the application
+        # Pool of the limits and of the used challenges, shared by all the servers when there are several
+        # cache_pool:         cache.app
+        # Service AntispamProviderInterface (Turnstile...); null: the proof of work of the bundle
+        # provider:           ~
+        # log_level:          notice        # refused submissions, channel austral_antispam
+
+        # Settings of every form, that a form can change in its option
+        # display:            invisible     # or checkbox: the visitor ticks a box to start the proof of work
+        # min_delay:          3             # seconds between the display and the submission
+        # token_ttl:          43200         # seconds during which a displayed form can be sent
+        # honeypot_name:      website_url   # must not be the name of a field of the form
+        # rate_limit:                       # submissions of an IP, by form
+        #     limit:          10
+        #     interval:       10 minutes
+        # content:                          # nothing is checked by default
+        #     max_links:          3
+        #     forbidden_words:    [ casino ]
+        #     disposable_domains: [ mailinator.com ]
+
+when@test:
+    austral_form:
+        antispam:
+            enabled: false

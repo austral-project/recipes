@@ -32,10 +32,11 @@ recipe.
 | `austral/admin-bundle` | `config/packages/austral_admin.yaml`, `config/routes/austral_admin.yaml` (firewall to add by hand), `package.json` and `webpack.config.mjs` to build the admin (`npm install`, `npm run build`) |
 | `austral/design-bundle` | `config/packages/austral_design.yaml` (folder of pictos of the project, `assets/svg`) |
 | `austral/entity-file-bundle` | `config/packages/austral_entity_file.yaml`, `config/routes/austral_entity_file.yaml`; `public/uploads/`, `public/thumbnail/` and `storage/` in `.gitignore` |
+| `austral/form-bundle` | `config/packages/austral_form.yaml` (antispam protection of the forms), `config/routes/austral_form.yaml` (its challenge) |
 | `austral/http-bundle` | `config/packages/austral_http.yaml` |
 | `austral/cache-bundle` | `config/packages/austral_cache.yaml` |
 | `austral/email-bundle` | `config/packages/austral_email.yaml`, the entities `EmailTemplate`, `EmailTemplateTranslate`, `EmailHistory` |
-| `austral/log-bundle` | `config/packages/austral_log.yaml`, the entities `ErrorLog`, `ErrorOccurrence` |
+| `austral/log-bundle` | `config/packages/austral_log.yaml`, the entities `ErrorLog`, `ErrorOccurrence`, `AntispamRejection` |
 | `austral/trash-bundle` | `config/packages/austral_trash.yaml`, the entity `TrashItem` |
 | `austral/activity-bundle` | `config/packages/austral_activity.yaml`, the entity `Activity` |
 | `austral/domain-bundle` | `config/packages/austral_domain.yaml`, the entity `Domain` |
@@ -49,7 +50,7 @@ recipe.
 The firewalls stay in `config/packages/security.yaml`: Symfony refuses new firewalls in a second file, so
 the recipes of security-bundle and admin-bundle display the firewall to add after the installation.
 
-The bundles that have nothing to copy (tools, entity, entity-translate, form, list, filter) have no recipe: Flex
+The bundles that have nothing to copy (tools, entity, entity-translate, list, filter) have no recipe: Flex
 registers a Symfony bundle without a recipe by itself, and recipes-checker refuses a recipe that only does that.
 
 ## Structure

@@ -27,11 +27,24 @@ austral_log:
         # recipients: [ dev@example.com ]
         # from:       no-reply@example.com
 
+    # Submissions refused by the antispam protection of austral/form-bundle: one line by form, layer, masked IP and day,
+    # with a counter. Nothing of what was sent is recorded
+    antispam:
+        enabled:        true
+        retention_days: 30          # austral:log:purge deletes the older lines; 0: no purge
+        # Layers recorded, all of them when empty: honeypot, token, delay, rate_limit, content, challenge
+        # layers:         [ rate_limit, content, challenge ]
+        # Names of the forms not recorded
+        # excluded_forms: [ search ]
+
     # Classes of the application (src/Entity/Austral/LogBundle): these are the defaults
     # entities:
-    #     error:      App\Entity\Austral\LogBundle\ErrorLog
-    #     occurrence: App\Entity\Austral\LogBundle\ErrorOccurrence
+    #     error:              App\Entity\Austral\LogBundle\ErrorLog
+    #     occurrence:         App\Entity\Austral\LogBundle\ErrorOccurrence
+    #     antispam_rejection: App\Entity\Austral\LogBundle\AntispamRejection
 
 when@test:
     austral_log:
         enabled: false
+        antispam:
+            enabled: false

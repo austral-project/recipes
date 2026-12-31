@@ -1,0 +1,13 @@
+  * Protect a form against the robots with its option <comment>antispam</> (<comment>true</>, <comment>low</>, <comment>medium</>, <comment>high</>) or
+    <comment>FormMapper::setAntispam()</>: no form is protected by default.
+
+  * The levels <comment>medium</> and <comment>high</> need the script of the bundle, built by the project (Webpack Encore):
+    1. add <comment>"@austral/form": "file:vendor/austral/form-bundle"</> to the <comment>devDependencies</> of
+       <comment>package.json</>;
+    2. add <comment>import "@austral/form/antispam";</> to an entry of the pages with a protected form;
+    3. <comment>npm install</> and <comment>npm run build</>
+
+  * They also need the route <comment>/_austral/form/antispam/challenge</> (<comment>config/routes/austral_form.yaml</>): keep it public in
+    the <comment>access_control</> of <comment>config/packages/security.yaml</>.
+
+  * Read the documentation at <comment>https://github.com/austral-project/form-bundle</>

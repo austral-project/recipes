@@ -1,11 +1,14 @@
-  * Create the tables of the errors:
+  * Create the tables of the errors and of the antispam rejections:
     1. <comment>php bin/console doctrine:migrations:diff</>
     2. <comment>php bin/console doctrine:migrations:migrate</>
 
   * The errors are recorded from now on (Monolog level "error" or higher):
     nothing to add to <comment>config/packages/monolog.yaml</>.
 
-  * Purge the old resolved and archived errors every day (cron or Symfony Scheduler):
+  * With <comment>austral/form-bundle</>, the submissions refused by its antispam protection are recorded too:
+    <comment>austral_log.antispam</>.
+
+  * Purge the old resolved and archived errors and the old antispam rejections every day (cron or Symfony Scheduler):
     <comment>php bin/console austral:log:purge</>
 
   * To receive the new errors by email, enable <comment>austral_log.report</> (symfony/mailer, twig/twig) and run every hour:
