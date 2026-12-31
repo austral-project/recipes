@@ -155,6 +155,7 @@
                         "    # security:",
                         "    #     password_reset:   true             # pages \"password forgotten\" and \"reset\", need mail.from",
                         "    #     login_link:       true             # page \"login link\", needs login_link in the firewall and mail.from",
+                        "    #     antispam:         low              # protection of these two pages (form-bundle): false, low, medium or high",
                         "    #     two_factor:       true             # two-factor authentication, needs two_factor in the firewall (post-install)",
                         "    #     passkey:          true             # login with a passkey, needs passkey in the firewall (post-install)",
                         "    #     passkey_phone:    true             # login of a computer with the passkey of a phone (QR code), needs passkey: true",
@@ -248,7 +249,7 @@
                     "executable": false
                 }
             },
-            "ref": "81890b21509dae614a8d5784ee8312d0bbdecb92"
+            "ref": "06ad223eb87ccbe2b5eadb0182c8ecb9a007a84e"
         }
     }
 }
